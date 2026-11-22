@@ -38,6 +38,54 @@ LOG_COLUMNS = [
     "match_log_loss",
 ]
 
+LOG_DTYPES = {
+    "match_id": "object",
+    "date": "object",
+    "home_team": "object",
+    "away_team": "object",
+    "logged_at": "object",
+    "status": "object",
+    "pred_home_prob": "float64",
+    "pred_draw_prob": "float64",
+    "pred_away_prob": "float64",
+    "pred_outcome": "object",
+    "pred_scoreline": "object",
+    "pred_xg_home": "float64",
+    "pred_xg_away": "float64",
+    "pred_top_scorer": "object",
+    "pred_scorer_prob": "float64",
+    "actual_home_goals": "Int64",
+    "actual_away_goals": "Int64",
+    "actual_result": "object",
+    "outcome_hit": "boolean",
+    "scoreline_hit": "boolean",
+    "match_log_loss": "float64",
+}
+
+
+def load_prediction_log() -> pd.DataFrame:
+    """Load or initialize the prediction log ensuring correct dtypes for all columns."""
+    if not LOG_PATH.exists():
+        df = pd.DataFrame(columns=LOG_COLUMNS)
+    else:
+        try:
+            df = pd.read_csv(LOG_PATH, dtype=LOG_DTYPES)
+        except Exception:
+            df = pd.read_csv(LOG_PATH)
+
+    for col in LOG_COLUMNS:
+        if col not in df.columns:
+            df[col] = pd.NA
+
+    for col, dt in LOG_DTYPES.items():
+        if col in df.columns and df[col].dtype != dt:
+            try:
+                df[col] = df[col].astype(dt)
+            except Exception:
+                pass
+
+    return df
+
 
 def _make_match_id(date_str: str, home: str, away: str) -> str:
     day = pd.to_datetime(date_str).strftime("%Y-%m-%d")
@@ -58,10 +106,7 @@ def log_upcoming_matchweek(days_ahead: int = 8):
     window_end = now + timedelta(days=days_ahead)
     target_fixtures = upcoming[(upcoming["date"] >= now) & (upcoming["date"] <= window_end)]
 
-    if LOG_PATH.exists():
-        log_df = pd.read_csv(LOG_PATH)
-    else:
-        log_df = pd.DataFrame(columns=LOG_COLUMNS)
+    log_df = load_prediction_log()
 
     existing_ids = set(log_df["match_id"].tolist())
     predictor = PitchProbPredictor()
@@ -100,11 +145,18 @@ def log_upcoming_matchweek(days_ahead: int = 8):
             "actual_result": pd.NA,
             "outcome_hit": pd.NA,
             "scoreline_hit": pd.NA,
-            "match_log_loss": pd.NA,
+            "match_log_loss": np.nan,
         })
 
     if new_rows:
-        log_df = pd.concat([log_df, pd.DataFrame(new_rows)], ignore_index=True)
+        new_df = pd.DataFrame(new_rows)
+        for col, dt in LOG_DTYPES.items():
+            if col in new_df.columns:
+                try:
+                    new_df[col] = new_df[col].astype(dt)
+                except Exception:
+                    pass
+        log_df = pd.concat([log_df, new_df], ignore_index=True)
         log_df.to_csv(LOG_PATH, index=False)
         print(f"Logged {len(new_rows)} new pre-match predictions -> {LOG_PATH}")
     else:
@@ -117,7 +169,7 @@ def grade_completed_predictions():
         print("No prediction log found yet.")
         return
 
-    log_df = pd.read_csv(LOG_PATH)
+    log_df = load_prediction_log()
     finished_df = pd.read_csv(PROCESSED_DIR / "matches_finished.csv")
 
     # Lookup by (home_team, away_team, season=2026)

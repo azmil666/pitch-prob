@@ -1,85 +1,85 @@
 player_id,player_name,team,position,goals,assists,penalties,appearances,start_prob,base_goal_rate
-3189,Kepa Arrizabalaga,Arsenal,Goalkeeper,0,0,0,0,0.03,0.001
-4832,David Raya,Arsenal,Goalkeeper,0,0,0,0,0.03,0.001
-74831,Illan Meslier,Arsenal,Goalkeeper,0,0,0,0,0.03,0.001
-6154,Ben White,Arsenal,Defence,0,0,0,0,0.15,0.04
-6317,Ezri Konsa,Arsenal,Defence,0,0,0,0,0.15,0.04
-23128,Gabriel Magalhães,Arsenal,Defence,0,0,0,0,0.15,0.04
-80171,William Saliba,Arsenal,Defence,0,0,0,0,0.15,0.04
-98816,Jurrien Timber,Arsenal,Defence,0,0,0,0,0.15,0.04
-125674,Piero Hincapié,Arsenal,Defence,0,0,0,0,0.15,0.04
-133512,Riccardo Calafiori,Arsenal,Defence,1,2,0,10,0.95,0.0813
-172839,Cristhian Mosquera,Arsenal,Defence,0,0,0,0,0.15,0.04
-1684,Bruno Guimarães,Arsenal,Midfield,2,0,0,9,0.9,0.1893
-4032,Eberechi Eze,Arsenal,Midfield,0,0,0,0,0.15,0.112
-7427,Martin Ødegaard,Arsenal,Midfield,3,0,0,10,0.95,0.24
-7935,Mikel Merino,Arsenal,Midfield,0,0,0,0,0.15,0.112
-8215,Declan Rice,Arsenal,Midfield,0,0,0,0,0.15,0.112
-115035,Martín Zubimendi,Arsenal,Midfield,0,0,0,0,0.15,0.112
-244120,Myles Lewis-Skelly,Arsenal,Midfield,0,0,0,0,0.15,0.112
-171,Kai Havertz,Arsenal,Offence,3,0,0,10,0.95,0.3075
-8279,Viktor Gyökeres,Arsenal,Offence,0,0,0,0,0.15,0.256
-99813,Bukayo Saka,Arsenal,Offence,3,0,1,7,0.7,0.4585
-144434,Christos Tzolis,Arsenal,Offence,0,0,0,0,0.15,0.256
-167720,Noni Madueke,Arsenal,Offence,0,0,0,0,0.15,0.256
-285128,Max Dowman,Arsenal,Offence,0,0,0,0,0.15,0.256
-302255,Maalik Hashi,Arsenal,Midfield,0,0,0,0,0.15,0.112
-7675,Marco Bizot,Aston Villa,Goalkeeper,0,0,0,0,0.03,0.001
-118920,Zion Suzuki,Aston Villa,Goalkeeper,0,0,0,0,0.03,0.001
-204460,James Wright,Aston Villa,Goalkeeper,0,0,0,0,0.03,0.001
-3492,Victor Nilsson-Lindelöf,Aston Villa,Defence,0,0,0,0,0.15,0.04
-8158,Aaron Wan-Bissaka,Aston Villa,Defence,0,0,0,0,0.15,0.04
-8235,Tyrone Mings,Aston Villa,Defence,0,0,0,0,0.15,0.04
-11644,Matty Cash,Aston Villa,Defence,0,0,0,0,0.15,0.04
-33109,Pau Torres,Aston Villa,Defence,0,0,0,0,0.15,0.04
-131035,Taylor Harwood-Bellis,Aston Villa,Defence,0,0,0,0,0.15,0.04
-131120,Ian Maatsen,Aston Villa,Defence,0,0,0,0,0.15,0.04
-151241,Matteo Ruggeri,Aston Villa,Defence,0,0,0,0,0.15,0.04
-276000,Modou Keba Cisse,Aston Villa,Defence,0,0,0,0,0.15,0.04
-3181,Leon Goretzka,Aston Villa,Midfield,0,0,0,0,0.15,0.112
-7817,Ross Barkley,Aston Villa,Midfield,0,0,0,0,0.15,0.112
-8346,Boubacar Kamara,Aston Villa,Midfield,0,0,0,0,0.15,0.112
-31941,Emiliano Buendía,Aston Villa,Midfield,1,0,0,10,0.95,0.115
-34646,John McGinn,Aston Villa,Midfield,2,4,1,10,0.95,0.2575
-114024,Amadou Onana,Aston Villa,Midfield,0,0,0,0,0.15,0.112
-138034,João Gomes,Aston Villa,Midfield,0,0,0,0,0.15,0.112
-172899,Lamare Bogarde,Aston Villa,Midfield,0,0,0,0,0.15,0.112
-212309,Johan Manzambi,Aston Villa,Midfield,2,3,0,7,0.7,0.2185
-7985,Tammy Abraham,Aston Villa,Offence,0,0,0,0,0.15,0.256
-152515,Nicolas Jackson,Aston Villa,Offence,6,1,0,9,0.9,0.528
-181901,Alejandro Garnacho,Aston Villa,Offence,0,0,0,0,0.15,0.256
-260718,Alysson,Aston Villa,Offence,2,0,0,9,0.9,0.2613
-265040,Ibrahim M'Baye,Aston Villa,Offence,0,0,0,0,0.15,0.256
-280446,Brian Madjo,Aston Villa,Offence,0,0,0,0,0.15,0.256
-289528,George Hemmings,Aston Villa,Offence,0,0,0,0,0.15,0.256
-3141,Emiliano Martínez,Chelsea,Goalkeeper,0,0,0,0,0.03,0.001
-137544,Gabriel Slonina,Chelsea,Goalkeeper,0,0,0,0,0.03,0.001
-175910,Teddy Sharman-Lowe,Chelsea,Goalkeeper,0,0,0,0,0.03,0.001
-191068,Mike Penders,Chelsea,Goalkeeper,0,0,0,0,0.03,0.001
-8545,Wesley Fofana,Chelsea,Defence,0,0,0,0,0.15,0.04
-56628,Reece James,Chelsea,Defence,0,0,0,0,0.15,0.04
-82351,Maxence Lacroix,Chelsea,Defence,0,0,0,0,0.15,0.04
-151251,Pep Chavarría,Chelsea,Defence,0,0,0,0,0.15,0.04
-152498,Malo Gusto,Chelsea,Defence,0,0,0,0,0.15,0.04
-170440,Levi Colwill,Chelsea,Defence,0,0,0,0,0.15,0.04
-189477,Jorrel Hato,Chelsea,Defence,0,0,0,0,0.15,0.04
-206136,Marco Palestra,Chelsea,Defence,0,0,0,0,0.15,0.04
-209148,Aaron Anselmino,Chelsea,Defence,0,0,0,0,0.15,0.04
-249320,Josh Acheampong,Chelsea,Defence,0,0,0,0,0.15,0.04
-3320,Jordan Henderson,Chelsea,Midfield,2,1,0,5,0.5,0.2582
-82140,Morgan Rogers,Chelsea,Midfield,5,1,0,10,0.95,0.365
-121103,Moisés Caicedo,Chelsea,Midfield,0,0,0,0,0.15,0.112
-144892,Cole Palmer,Chelsea,Midfield,3,3,1,10,0.95,0.32
-170261,Valentin Barco,Chelsea,Midfield,0,0,0,0,0.15,0.112
-172738,Romeo Lavia,Chelsea,Midfield,1,1,0,10,0.95,0.115
-301113,Mahdi Nicoll-Jazuli,Chelsea,Midfield,0,0,0,0,0.15,0.112
-2074,Pedro Neto,Chelsea,Offence,3,1,0,10,0.95,0.3075
-3328,Danny Welbeck,Chelsea,Offence,0,0,0,0,0.15,0.256
-103125,João Pedro,Chelsea,Offence,5,3,0,6,0.6,0.5767
-150599,Emanuel Emegha,Chelsea,Offence,0,0,0,0,0.15,0.256
-179460,Jamie Bynoe-Gittens,Chelsea,Offence,0,0,0,0,0.15,0.256
-229421,Geovany Quenda,Chelsea,Offence,0,0,0,0,0.15,0.256
-244778,Estevao,Chelsea,Offence,0,0,0,0,0.15,0.256
+3189,Kepa Arrizabalaga,Arsenal,Goalkeeper,0,0,0,0,0.03,0.0009
+4832,David Raya,Arsenal,Goalkeeper,0,0,0,0,0.03,0.0009
+74831,Illan Meslier,Arsenal,Goalkeeper,0,0,0,0,0.03,0.0009
+6154,Ben White,Arsenal,Defence,0,0,0,0,0.15,0.0392
+6317,Ezri Konsa,Arsenal,Defence,0,0,0,0,0.15,0.0392
+23128,Gabriel Magalhães,Arsenal,Defence,0,0,0,0,0.15,0.0392
+80171,William Saliba,Arsenal,Defence,0,0,0,0,0.15,0.0392
+98816,Jurrien Timber,Arsenal,Defence,0,0,0,0,0.15,0.0392
+125674,Piero Hincapié,Arsenal,Defence,0,0,0,0,0.15,0.0392
+133512,Riccardo Calafiori,Arsenal,Defence,0,0,0,0,0.15,0.0392
+172839,Cristhian Mosquera,Arsenal,Defence,0,0,0,0,0.15,0.0392
+1684,Bruno Guimarães,Arsenal,Midfield,2,0,0,10,0.909,0.1775
+4032,Eberechi Eze,Arsenal,Midfield,0,0,0,0,0.15,0.1098
+7427,Martin Ødegaard,Arsenal,Midfield,3,1,0,11,0.95,0.2259
+7935,Mikel Merino,Arsenal,Midfield,0,0,0,0,0.15,0.1098
+8215,Declan Rice,Arsenal,Midfield,0,0,0,0,0.15,0.1098
+115035,Martín Zubimendi,Arsenal,Midfield,0,0,0,0,0.15,0.1098
+244120,Myles Lewis-Skelly,Arsenal,Midfield,0,0,0,0,0.15,0.1098
+171,Kai Havertz,Arsenal,Offence,3,1,0,11,0.95,0.2894
+8279,Viktor Gyökeres,Arsenal,Offence,0,0,0,0,0.15,0.251
+99813,Bukayo Saka,Arsenal,Offence,3,0,1,7,0.636,0.4585
+144434,Christos Tzolis,Arsenal,Offence,0,0,0,0,0.15,0.251
+167720,Noni Madueke,Arsenal,Offence,2,0,0,11,0.95,0.2306
+285128,Max Dowman,Arsenal,Offence,0,0,0,0,0.15,0.251
+302255,Maalik Hashi,Arsenal,Midfield,0,0,0,0,0.15,0.1098
+7675,Marco Bizot,Aston Villa,Goalkeeper,0,0,0,0,0.03,0.0009
+118920,Zion Suzuki,Aston Villa,Goalkeeper,0,0,0,0,0.03,0.0009
+204460,James Wright,Aston Villa,Goalkeeper,0,0,0,0,0.03,0.0009
+3492,Victor Nilsson-Lindelöf,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+8158,Aaron Wan-Bissaka,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+8235,Tyrone Mings,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+11644,Matty Cash,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+33109,Pau Torres,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+131035,Taylor Harwood-Bellis,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+131120,Ian Maatsen,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+151241,Matteo Ruggeri,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+276000,Modou Keba Cisse,Aston Villa,Defence,0,0,0,0,0.15,0.0392
+3181,Leon Goretzka,Aston Villa,Midfield,0,0,0,0,0.15,0.1098
+7817,Ross Barkley,Aston Villa,Midfield,0,0,0,0,0.15,0.1098
+8346,Boubacar Kamara,Aston Villa,Midfield,0,0,0,0,0.15,0.1098
+31941,Emiliano Buendía,Aston Villa,Midfield,1,0,0,11,0.95,0.1082
+34646,John McGinn,Aston Villa,Midfield,2,4,1,11,0.95,0.2471
+114024,Amadou Onana,Aston Villa,Midfield,0,0,0,0,0.15,0.1098
+138034,João Gomes,Aston Villa,Midfield,0,0,0,0,0.15,0.1098
+172899,Lamare Bogarde,Aston Villa,Midfield,0,0,0,0,0.15,0.1098
+212309,Johan Manzambi,Aston Villa,Midfield,2,3,0,8,0.727,0.2029
+7985,Tammy Abraham,Aston Villa,Offence,0,0,0,0,0.15,0.251
+152515,Nicolas Jackson,Aston Villa,Offence,6,1,0,10,0.909,0.495
+181901,Alejandro Garnacho,Aston Villa,Offence,0,0,0,0,0.15,0.251
+260718,Alysson,Aston Villa,Offence,2,0,0,10,0.909,0.245
+265040,Ibrahim M'Baye,Aston Villa,Offence,0,0,0,0,0.15,0.251
+280446,Brian Madjo,Aston Villa,Offence,0,0,0,0,0.15,0.251
+289528,George Hemmings,Aston Villa,Offence,0,0,0,0,0.15,0.251
+3141,Emiliano Martínez,Chelsea,Goalkeeper,0,0,0,0,0.03,0.0009
+137544,Gabriel Slonina,Chelsea,Goalkeeper,0,0,0,0,0.03,0.0009
+175910,Teddy Sharman-Lowe,Chelsea,Goalkeeper,0,0,0,0,0.03,0.0009
+191068,Mike Penders,Chelsea,Goalkeeper,0,0,0,0,0.03,0.0009
+8545,Wesley Fofana,Chelsea,Defence,0,0,0,0,0.15,0.0392
+56628,Reece James,Chelsea,Defence,0,0,0,0,0.15,0.0392
+82351,Maxence Lacroix,Chelsea,Defence,0,0,0,0,0.15,0.0392
+151251,Pep Chavarría,Chelsea,Defence,0,0,0,0,0.15,0.0392
+152498,Malo Gusto,Chelsea,Defence,0,0,0,0,0.15,0.0392
+170440,Levi Colwill,Chelsea,Defence,0,0,0,0,0.15,0.0392
+189477,Jorrel Hato,Chelsea,Defence,0,0,0,0,0.15,0.0392
+206136,Marco Palestra,Chelsea,Defence,0,0,0,0,0.15,0.0392
+209148,Aaron Anselmino,Chelsea,Defence,0,0,0,0,0.15,0.0392
+249320,Josh Acheampong,Chelsea,Defence,0,0,0,0,0.15,0.0392
+3320,Jordan Henderson,Chelsea,Midfield,2,1,0,6,0.545,0.2367
+82140,Morgan Rogers,Chelsea,Midfield,5,2,0,11,0.95,0.3435
+121103,Moisés Caicedo,Chelsea,Midfield,0,0,0,0,0.15,0.1098
+144892,Cole Palmer,Chelsea,Midfield,3,3,1,11,0.95,0.3059
+170261,Valentin Barco,Chelsea,Midfield,0,0,0,0,0.15,0.1098
+172738,Romeo Lavia,Chelsea,Midfield,1,1,0,11,0.95,0.1082
+301113,Mahdi Nicoll-Jazuli,Chelsea,Midfield,0,0,0,0,0.15,0.1098
+2074,Pedro Neto,Chelsea,Offence,3,1,0,11,0.95,0.2894
+3328,Danny Welbeck,Chelsea,Offence,0,0,0,0,0.15,0.251
+103125,João Pedro,Chelsea,Offence,5,3,0,6,0.545,0.5767
+150599,Emanuel Emegha,Chelsea,Offence,0,0,0,0,0.15,0.251
+179460,Jamie Bynoe-Gittens,Chelsea,Offence,0,0,0,0,0.15,0.251
+229421,Geovany Quenda,Chelsea,Offence,0,0,0,0,0.15,0.251
+244778,Estevao,Chelsea,Offence,0,0,0,0,0.15,0.251
 3309,Jordan Pickford,Everton,Goalkeeper,0,0,0,0,0.03,0.001
 6180,Thomas King,Everton,Goalkeeper,0,0,0,0,0.03,0.001
 82135,Mark Travers,Everton,Goalkeeper,0,0,0,0,0.03,0.001
@@ -102,32 +102,32 @@ player_id,player_name,team,position,goals,assists,penalties,appearances,start_pr
 218525,Tyler Dibling,Everton,Offence,0,0,0,0,0.15,0.256
 244747,Briaden Graham,Everton,Offence,0,0,0,0,0.15,0.256
 250436,Tyrique George,Everton,Offence,1,0,0,10,0.95,0.1825
-3174,Bernd Leno,Fulham,Goalkeeper,0,0,0,0,0.03,0.001
-8366,Benjamin Lecomte,Fulham,Goalkeeper,0,0,0,0,0.03,0.001
-300279,Alex Borto,Fulham,Goalkeeper,0,0,0,0,0.03,0.001
-1836,Timothy Castagne,Fulham,Defence,0,0,0,0,0.15,0.04
-2253,Joachim Andersen,Fulham,Defence,0,0,0,0,0.15,0.04
-3927,Antonee Robinson,Fulham,Defence,0,0,0,0,0.15,0.04
-3959,Ryan Sessegnon,Fulham,Defence,0,0,0,0,0.15,0.04
-8460,Kenny Tete,Fulham,Defence,0,0,0,0,0.15,0.04
-98750,Jorge Cuenca,Fulham,Defence,0,0,0,0,0.15,0.04
-123212,David Affengruber,Fulham,Defence,0,0,0,0,0.15,0.04
-146154,Calvin Bassey,Fulham,Defence,0,0,0,0,0.15,0.04
-3392,Alex Iwobi,Fulham,Midfield,0,0,0,0,0.15,0.112
-3965,Tom Cairney,Fulham,Midfield,0,0,0,0,0.15,0.112
-3995,Harrison Reed,Fulham,Midfield,0,0,0,0,0.15,0.112
-8973,Sander Berge,Fulham,Midfield,0,0,0,0,0.15,0.112
-85570,Emile Smith Rowe,Fulham,Midfield,0,0,0,0,0.15,0.112
-180563,Hugo Larsson,Fulham,Midfield,0,0,0,0,0.15,0.112
-192108,Shea Charles,Fulham,Midfield,0,0,0,0,0.15,0.112
-246418,Joshua King,Fulham,Midfield,2,1,0,10,0.95,0.1775
-290848,César Palacios,Fulham,Midfield,1,0,0,10,0.95,0.115
-291727,Manuel Angel,Fulham,Midfield,0,0,0,0,0.15,0.112
-138036,Rodrigo Muniz,Fulham,Offence,0,0,0,0,0.15,0.256
-179122,Kevin Santos,Fulham,Offence,0,0,0,0,0.15,0.256
-179716,Oscar Bobb,Fulham,Offence,0,0,0,0,0.15,0.256
-217577,Jonah Kusi-Asare,Fulham,Offence,0,0,0,0,0.15,0.256
-217658,Gonzalo García,Fulham,Offence,1,0,0,10,0.95,0.1825
+3174,Bernd Leno,Fulham,Goalkeeper,0,0,0,0,0.03,0.0009
+8366,Benjamin Lecomte,Fulham,Goalkeeper,0,0,0,0,0.03,0.0009
+300279,Alex Borto,Fulham,Goalkeeper,0,0,0,0,0.03,0.0009
+1836,Timothy Castagne,Fulham,Defence,0,0,0,0,0.15,0.0392
+2253,Joachim Andersen,Fulham,Defence,0,0,0,0,0.15,0.0392
+3927,Antonee Robinson,Fulham,Defence,0,0,0,0,0.15,0.0392
+3959,Ryan Sessegnon,Fulham,Defence,0,0,0,0,0.15,0.0392
+8460,Kenny Tete,Fulham,Defence,0,0,0,0,0.15,0.0392
+98750,Jorge Cuenca,Fulham,Defence,0,0,0,0,0.15,0.0392
+123212,David Affengruber,Fulham,Defence,0,0,0,0,0.15,0.0392
+146154,Calvin Bassey,Fulham,Defence,0,0,0,0,0.15,0.0392
+3392,Alex Iwobi,Fulham,Midfield,0,0,0,0,0.15,0.1098
+3965,Tom Cairney,Fulham,Midfield,0,0,0,0,0.15,0.1098
+3995,Harrison Reed,Fulham,Midfield,0,0,0,0,0.15,0.1098
+8973,Sander Berge,Fulham,Midfield,0,0,0,0,0.15,0.1098
+85570,Emile Smith Rowe,Fulham,Midfield,0,0,0,0,0.15,0.1098
+180563,Hugo Larsson,Fulham,Midfield,0,0,0,0,0.15,0.1098
+192108,Shea Charles,Fulham,Midfield,0,0,0,0,0.15,0.1098
+246418,Joshua King,Fulham,Midfield,2,1,0,11,0.95,0.1671
+290848,César Palacios,Fulham,Midfield,1,0,0,11,0.95,0.1082
+291727,Manuel Angel,Fulham,Midfield,0,0,0,0,0.15,0.1098
+138036,Rodrigo Muniz,Fulham,Offence,2,0,0,11,0.95,0.2306
+179122,Kevin Santos,Fulham,Offence,0,0,0,0,0.15,0.251
+179716,Oscar Bobb,Fulham,Offence,0,0,0,0,0.15,0.251
+217577,Jonah Kusi-Asare,Fulham,Offence,0,0,0,0,0.15,0.251
+217658,Gonzalo García,Fulham,Offence,1,0,0,11,0.95,0.1718
 1795,Alisson Becker,Liverpool,Goalkeeper,0,0,0,0,0.03,0.001
 11629,Freddie Woodman,Liverpool,Goalkeeper,0,0,0,0,0.03,0.001
 84506,Giorgi Mamardashvili,Liverpool,Goalkeeper,0,0,0,0,0.03,0.001
@@ -158,30 +158,30 @@ player_id,player_name,team,position,goals,assists,penalties,appearances,start_pr
 273423,Víctor Muñoz,Liverpool,Offence,2,0,0,9,0.9,0.2613
 273453,Rio Ngumoha,Liverpool,Offence,0,0,0,0,0.15,0.256
 302268,Joshua Sonni-Lambie,Liverpool,Midfield,0,0,0,0,0.15,0.112
-6,Géronimo Rulli,Manchester City,Goalkeeper,0,0,0,0,0.03,0.001
-1731,Gianluigi Donnarumma,Manchester City,Goalkeeper,0,0,0,0,0.03,0.001
-3953,Marcus Bettinelli,Manchester City,Goalkeeper,0,0,0,0,0.03,0.001
-8642,Rayan Aït Nouri,Manchester City,Defence,0,0,0,0,0.15,0.04
-10183,Rúben Dias,Manchester City,Defence,0,0,0,0,0.15,0.04
-91512,Matheus Nunes,Manchester City,Defence,0,0,0,0,0.15,0.04
-118489,Marc Guéhi,Manchester City,Defence,1,1,0,10,0.95,0.0813
-122266,Joško Gvardiol,Manchester City,Defence,1,3,0,10,0.95,0.0813
-187202,Rico Lewis,Manchester City,Defence,0,0,0,0,0.15,0.04
-206743,Nico O'Reilly,Manchester City,Defence,0,0,0,0,0.15,0.04
-212868,Abdukodir Khusanov,Manchester City,Defence,0,0,0,0,0.15,0.04
-249196,Vitor Reis,Manchester City,Defence,0,0,0,0,0.15,0.04
-65,Mateo Kovačić,Manchester City,Midfield,0,0,0,0,0.15,0.112
-7888,Phil Foden,Manchester City,Midfield,0,0,0,0,0.15,0.112
-102603,Enzo Fernández,Manchester City,Midfield,1,0,0,9,0.9,0.1227
-107330,Elliot Anderson,Manchester City,Midfield,0,0,0,0,0.15,0.112
-133242,Rayan Cherki,Manchester City,Midfield,5,2,0,10,0.95,0.365
-221819,Ayyoub Bouaddi,Manchester City,Midfield,0,0,0,0,0.15,0.112
-4417,Antoine Semenyo,Manchester City,Offence,2,3,0,7,0.7,0.3015
-38101,Erling Haaland,Manchester City,Offence,9,0,0,10,0.95,0.6825
-94091,Iliman Ndiaye,Manchester City,Offence,0,0,0,0,0.15,0.256
-99775,Jeremy Doku,Manchester City,Offence,0,0,0,0,0.15,0.256
-274216,Allan,Manchester City,Offence,0,0,0,0,0.15,0.256
-286950,Ryan McAidoo,Manchester City,Offence,0,0,0,0,0.15,0.256
+6,Géronimo Rulli,Manchester City,Goalkeeper,0,0,0,0,0.03,0.0009
+1731,Gianluigi Donnarumma,Manchester City,Goalkeeper,0,0,0,0,0.03,0.0009
+3953,Marcus Bettinelli,Manchester City,Goalkeeper,0,0,0,0,0.03,0.0009
+8642,Rayan Aït Nouri,Manchester City,Defence,0,0,0,0,0.15,0.0392
+10183,Rúben Dias,Manchester City,Defence,0,0,0,0,0.15,0.0392
+91512,Matheus Nunes,Manchester City,Defence,0,0,0,0,0.15,0.0392
+118489,Marc Guéhi,Manchester City,Defence,1,1,0,11,0.95,0.0765
+122266,Joško Gvardiol,Manchester City,Defence,1,3,0,11,0.95,0.0765
+187202,Rico Lewis,Manchester City,Defence,0,0,0,0,0.15,0.0392
+206743,Nico O'Reilly,Manchester City,Defence,0,0,0,0,0.15,0.0392
+212868,Abdukodir Khusanov,Manchester City,Defence,0,0,0,0,0.15,0.0392
+249196,Vitor Reis,Manchester City,Defence,0,0,0,0,0.15,0.0392
+65,Mateo Kovačić,Manchester City,Midfield,0,0,0,0,0.15,0.1098
+7888,Phil Foden,Manchester City,Midfield,0,0,0,0,0.15,0.1098
+102603,Enzo Fernández,Manchester City,Midfield,0,0,0,0,0.15,0.1098
+107330,Elliot Anderson,Manchester City,Midfield,0,0,0,0,0.15,0.1098
+133242,Rayan Cherki,Manchester City,Midfield,5,2,0,11,0.95,0.3435
+221819,Ayyoub Bouaddi,Manchester City,Midfield,0,0,0,0,0.15,0.1098
+4417,Antoine Semenyo,Manchester City,Offence,2,3,0,7,0.636,0.3015
+38101,Erling Haaland,Manchester City,Offence,9,0,0,11,0.95,0.6424
+94091,Iliman Ndiaye,Manchester City,Offence,0,0,0,0,0.15,0.251
+99775,Jeremy Doku,Manchester City,Offence,0,0,0,0,0.15,0.251
+274216,Allan,Manchester City,Offence,0,0,0,0,0.15,0.251
+286950,Ryan McAidoo,Manchester City,Offence,0,0,0,0,0.15,0.251
 7913,Karl Darlow,Manchester United,Goalkeeper,0,0,0,0,0.03,0.001
 8035,Tom Heaton,Manchester United,Goalkeeper,0,0,0,0,0.03,0.001
 129946,Senne Lammens,Manchester United,Goalkeeper,0,0,0,0,0.03,0.001
@@ -205,94 +205,94 @@ player_id,player_name,team,position,goals,assists,penalties,appearances,start_pr
 290139,Tyler Fletcher,Manchester United,Midfield,0,0,0,0,0.15,0.112
 3331,Marcus Rashford,Manchester United,Offence,0,0,0,0,0.15,0.256
 8626,Bryan Mbeumo,Manchester United,Offence,4,0,0,10,0.95,0.37
-30842,Matheus Cunha,Manchester United,Offence,1,2,0,10,0.95,0.1825
+30842,Matheus Cunha,Manchester United,Offence,0,0,0,0,0.15,0.256
 99731,Joshua Zirkzee,Manchester United,Offence,0,0,0,0,0.15,0.256
 124244,Benjamin Šeško,Manchester United,Offence,1,0,0,4,0.4,0.292
 133584,Amad Diallo,Manchester United,Offence,0,0,0,0,0.15,0.256
 211559,Patrick Dorgu,Manchester United,Offence,0,0,0,0,0.15,0.256
 289557,Shea Lacey,Manchester United,Offence,0,0,0,0,0.15,0.256
 302252,Daniel Armer,Manchester United,Midfield,0,0,0,0,0.15,0.112
-3310,Nick Pope,Newcastle,Goalkeeper,0,0,0,0,0.03,0.001
-5048,Mark Gillespie,Newcastle,Goalkeeper,0,0,0,0,0.03,0.001
-146753,Lukáš Horníček,Newcastle,Goalkeeper,0,0,0,0,0.03,0.001
-191388,Ewen Jaouen,Newcastle,Goalkeeper,0,0,0,0,0.03,0.001
-88,Fabian Schär,Newcastle,Defence,0,0,0,0,0.15,0.04
-4870,Dan Burn,Newcastle,Defence,0,0,0,0,0.15,0.04
-81082,Sven Botman,Newcastle,Defence,0,0,0,0,0.15,0.04
-81816,Amar Dedić,Newcastle,Defence,0,0,0,0,0.15,0.04
-142732,Malick Thiaw,Newcastle,Defence,0,0,0,0,0.15,0.04
-168712,Valentino Livramento,Newcastle,Defence,0,0,0,0,0.15,0.04
-191140,Lewis Hall,Newcastle,Defence,1,1,0,10,0.95,0.0813
-7798,Joe Willock,Newcastle,Midfield,2,0,0,10,0.95,0.1775
-10653,Joelinton,Newcastle,Midfield,0,0,0,0,0.15,0.112
-111437,Jacob Ramsey,Newcastle,Midfield,1,0,0,6,0.6,0.1533
-171986,Nico Gonzalez,Newcastle,Midfield,0,0,0,0,0.15,0.112
-191939,Lewis Miley,Newcastle,Midfield,0,0,0,0,0.15,0.112
-251265,Sean Steur,Newcastle,Midfield,0,0,0,0,0.15,0.112
-272943,Aladji Bamba,Newcastle,Midfield,0,0,0,0,0.15,0.112
-612,Yoane Wissa,Newcastle,Offence,1,1,0,10,0.95,0.1825
-7934,Jacob Murphy,Newcastle,Offence,0,0,0,0,0.15,0.256
-8076,Harvey Barnes,Newcastle,Offence,2,2,0,10,0.95,0.245
-166376,Anthony Elanga,Newcastle,Offence,2,0,0,6,0.6,0.3267
-169324,William Osula,Newcastle,Offence,0,0,0,0,0.15,0.256
-213511,Matias Fernandez-Pardo,Newcastle,Offence,0,0,0,0,0.15,0.256
-249312,Bazoumana Touré,Newcastle,Offence,1,0,0,10,0.95,0.1825
-4292,Simon Moore,Sunderland,Goalkeeper,0,0,0,0,0.03,0.001
-137691,Robin Roefs,Sunderland,Goalkeeper,0,0,0,0,0.03,0.001
-150893,Melker Ellborg,Sunderland,Goalkeeper,0,0,0,0,0.03,0.001
-3650,Thomas Meunier,Sunderland,Defence,0,0,0,0,0.15,0.04
-6259,Luke O'Nien,Sunderland,Defence,0,0,0,0,0.15,0.04
-6655,Kevin Danso,Sunderland,Defence,0,0,0,0,0.15,0.04
-8371,Nordi Mukiele,Sunderland,Defence,0,0,0,0,0.15,0.04
-37094,Reinildo,Sunderland,Defence,0,0,0,0,0.15,0.04
-46491,Omar Alderete,Sunderland,Defence,0,0,0,0,0.15,0.04
-117687,Trai Hume,Sunderland,Defence,0,0,0,0,0.15,0.04
-121109,Daniel Ballard,Sunderland,Defence,0,0,0,0,0.15,0.04
-161270,Aji Alese,Sunderland,Defence,0,0,0,0,0.15,0.04
-264401,Dayann Methalie,Sunderland,Defence,0,0,0,0,0.15,0.04
-3477,Granit Xhaka,Sunderland,Midfield,0,0,0,0,0.15,0.112
-11362,Alan Browne,Sunderland,Midfield,0,0,0,0,0.15,0.112
-99664,Enzo Le Fée,Sunderland,Midfield,3,1,3,10,0.95,0.32
-171876,Habib Diarra,Sunderland,Midfield,0,0,0,0,0.15,0.112
-182273,Noah Sadiki,Sunderland,Midfield,0,0,0,0,0.15,0.112
-190817,Chris Rigg,Sunderland,Midfield,0,0,0,0,0.15,0.112
-286011,Jules Ahoka,Sunderland,Midfield,0,0,0,0,0.15,0.112
-83599,Wilson Isidor,Sunderland,Offence,1,0,0,8,0.8,0.2086
-97535,Brian Brobbey,Sunderland,Offence,3,0,0,8,0.8,0.3514
-165311,Abdoullah Ba,Sunderland,Offence,0,0,0,0,0.15,0.256
-172275,Romaine Mundle,Sunderland,Offence,0,0,0,0,0.15,0.256
-187065,Malick Fofana,Sunderland,Offence,0,0,0,0,0.15,0.256
-187375,Nilson Angulo,Sunderland,Offence,1,1,0,10,0.95,0.1825
-192313,Chemsdine Talbi,Sunderland,Offence,0,0,0,0,0.15,0.256
-290809,Jocelin Bi,Sunderland,Offence,0,0,0,0,0.15,0.256
-7914,Martin Dúbravka,Tottenham,Goalkeeper,0,0,0,0,0.03,0.001
-133229,Brandon Austin,Tottenham,Goalkeeper,0,0,0,0,0.03,0.001
-255239,Antonín Kinský,Tottenham,Goalkeeper,0,0,0,0,0.03,0.001
-7868,Andrew Robertson,Tottenham,Defence,0,0,0,0,0.15,0.04
-7880,Tosin Adarabioyo,Tottenham,Defence,0,0,0,0,0.15,0.04
-7994,Ben Davies,Tottenham,Defence,0,0,0,0,0.15,0.04
-46046,Marcos Senesi,Tottenham,Defence,0,0,0,0,0.15,0.04
-81037,Pedro Porro,Tottenham,Defence,0,0,0,0,0.15,0.04
-98566,Jan Paul van Hecke,Tottenham,Defence,2,0,0,10,0.95,0.1437
-131177,Mickey van de Ven,Tottenham,Defence,0,0,0,0,0.15,0.04
-170378,Destiny Udogie,Tottenham,Defence,0,0,0,0,0.15,0.04
-177040,Archie Gray,Tottenham,Defence,0,0,0,0,0.15,0.04
-1859,Dejan Kulusevski,Tottenham,Midfield,0,0,0,0,0.15,0.112
-2041,Rodrigo Bentancur,Tottenham,Midfield,0,0,0,0,0.15,0.112
-2563,Sandro Tonali,Tottenham,Midfield,0,0,0,0,0.15,0.112
-3992,James Maddison,Tottenham,Midfield,0,0,0,0,0.15,0.112
-119265,Conor Gallagher,Tottenham,Midfield,1,0,0,10,0.95,0.115
-148289,Xavi Simons,Tottenham,Midfield,0,0,0,0,0.15,0.112
-187216,Mateus Fernandes,Tottenham,Midfield,0,0,0,0,0.15,0.112
-193622,Lucas Bergvall,Tottenham,Midfield,0,0,0,0,0.15,0.112
-7878,Dominic Solanke,Tottenham,Offence,0,0,0,0,0.15,0.256
-8133,Richarlison,Tottenham,Offence,0,0,0,0,0.15,0.256
-66896,Omar Marmoush,Tottenham,Offence,0,0,0,0,0.15,0.256
-77399,Mohammed Kudus,Tottenham,Offence,0,0,0,0,0.15,0.256
-98978,Mykhailo Mudryk,Tottenham,Offence,0,0,0,0,0.15,0.256
-146352,Sávio,Tottenham,Offence,0,0,0,0,0.15,0.256
-171977,Mathys Tel,Tottenham,Offence,0,0,0,0,0.15,0.256
-184999,Wilson Odobert,Tottenham,Offence,0,0,0,0,0.15,0.256
+3310,Nick Pope,Newcastle,Goalkeeper,0,0,0,0,0.03,0.0009
+5048,Mark Gillespie,Newcastle,Goalkeeper,0,0,0,0,0.03,0.0009
+146753,Lukáš Horníček,Newcastle,Goalkeeper,0,0,0,0,0.03,0.0009
+191388,Ewen Jaouen,Newcastle,Goalkeeper,0,0,0,0,0.03,0.0009
+88,Fabian Schär,Newcastle,Defence,0,0,0,0,0.15,0.0392
+4870,Dan Burn,Newcastle,Defence,0,0,0,0,0.15,0.0392
+81082,Sven Botman,Newcastle,Defence,0,0,0,0,0.15,0.0392
+81816,Amar Dedić,Newcastle,Defence,0,0,0,0,0.15,0.0392
+142732,Malick Thiaw,Newcastle,Defence,0,0,0,0,0.15,0.0392
+168712,Valentino Livramento,Newcastle,Defence,0,0,0,0,0.15,0.0392
+191140,Lewis Hall,Newcastle,Defence,1,1,0,11,0.95,0.0765
+7798,Joe Willock,Newcastle,Midfield,2,1,0,11,0.95,0.1671
+10653,Joelinton,Newcastle,Midfield,0,0,0,0,0.15,0.1098
+111437,Jacob Ramsey,Newcastle,Midfield,1,0,0,7,0.636,0.1415
+171986,Nico Gonzalez,Newcastle,Midfield,0,0,0,0,0.15,0.1098
+191939,Lewis Miley,Newcastle,Midfield,0,0,0,0,0.15,0.1098
+251265,Sean Steur,Newcastle,Midfield,0,0,0,0,0.15,0.1098
+272943,Aladji Bamba,Newcastle,Midfield,0,0,0,0,0.15,0.1098
+612,Yoane Wissa,Newcastle,Offence,1,1,0,11,0.95,0.1718
+7934,Jacob Murphy,Newcastle,Offence,0,0,0,0,0.15,0.251
+8076,Harvey Barnes,Newcastle,Offence,3,2,0,11,0.95,0.2894
+166376,Anthony Elanga,Newcastle,Offence,2,0,0,7,0.636,0.3015
+169324,William Osula,Newcastle,Offence,0,0,0,0,0.15,0.251
+213511,Matias Fernandez-Pardo,Newcastle,Offence,0,0,0,0,0.15,0.251
+249312,Bazoumana Touré,Newcastle,Offence,1,0,0,10,0.909,0.1825
+4292,Simon Moore,Sunderland,Goalkeeper,0,0,0,0,0.03,0.0009
+137691,Robin Roefs,Sunderland,Goalkeeper,0,0,0,0,0.03,0.0009
+150893,Melker Ellborg,Sunderland,Goalkeeper,0,0,0,0,0.03,0.0009
+3650,Thomas Meunier,Sunderland,Defence,0,0,0,0,0.15,0.0392
+6259,Luke O'Nien,Sunderland,Defence,0,0,0,0,0.15,0.0392
+6655,Kevin Danso,Sunderland,Defence,0,0,0,0,0.15,0.0392
+8371,Nordi Mukiele,Sunderland,Defence,0,0,0,0,0.15,0.0392
+37094,Reinildo,Sunderland,Defence,0,0,0,0,0.15,0.0392
+46491,Omar Alderete,Sunderland,Defence,0,0,0,0,0.15,0.0392
+117687,Trai Hume,Sunderland,Defence,0,0,0,0,0.15,0.0392
+121109,Daniel Ballard,Sunderland,Defence,0,0,0,0,0.15,0.0392
+161270,Aji Alese,Sunderland,Defence,0,0,0,0,0.15,0.0392
+264401,Dayann Methalie,Sunderland,Defence,0,0,0,0,0.15,0.0392
+3477,Granit Xhaka,Sunderland,Midfield,0,0,0,0,0.15,0.1098
+11362,Alan Browne,Sunderland,Midfield,0,0,0,0,0.15,0.1098
+99664,Enzo Le Fée,Sunderland,Midfield,3,1,3,11,0.95,0.3059
+171876,Habib Diarra,Sunderland,Midfield,0,0,0,0,0.15,0.1098
+182273,Noah Sadiki,Sunderland,Midfield,0,0,0,0,0.15,0.1098
+190817,Chris Rigg,Sunderland,Midfield,0,0,0,0,0.15,0.1098
+286011,Jules Ahoka,Sunderland,Midfield,0,0,0,0,0.15,0.1098
+83599,Wilson Isidor,Sunderland,Offence,1,0,0,9,0.818,0.1947
+97535,Brian Brobbey,Sunderland,Offence,3,0,0,8,0.727,0.3514
+165311,Abdoullah Ba,Sunderland,Offence,0,0,0,0,0.15,0.251
+172275,Romaine Mundle,Sunderland,Offence,0,0,0,0,0.15,0.251
+187065,Malick Fofana,Sunderland,Offence,0,0,0,0,0.15,0.251
+187375,Nilson Angulo,Sunderland,Offence,1,1,0,11,0.95,0.1718
+192313,Chemsdine Talbi,Sunderland,Offence,0,0,0,0,0.15,0.251
+290809,Jocelin Bi,Sunderland,Offence,0,0,0,0,0.15,0.251
+7914,Martin Dúbravka,Tottenham,Goalkeeper,0,0,0,0,0.03,0.0009
+133229,Brandon Austin,Tottenham,Goalkeeper,0,0,0,0,0.03,0.0009
+255239,Antonín Kinský,Tottenham,Goalkeeper,0,0,0,0,0.03,0.0009
+7868,Andrew Robertson,Tottenham,Defence,0,0,0,0,0.15,0.0392
+7880,Tosin Adarabioyo,Tottenham,Defence,0,0,0,0,0.15,0.0392
+7994,Ben Davies,Tottenham,Defence,0,0,0,0,0.15,0.0392
+46046,Marcos Senesi,Tottenham,Defence,0,0,0,0,0.15,0.0392
+81037,Pedro Porro,Tottenham,Defence,0,0,0,0,0.15,0.0392
+98566,Jan Paul van Hecke,Tottenham,Defence,2,0,0,11,0.95,0.1353
+131177,Mickey van de Ven,Tottenham,Defence,0,0,0,0,0.15,0.0392
+170378,Destiny Udogie,Tottenham,Defence,0,0,0,0,0.15,0.0392
+177040,Archie Gray,Tottenham,Defence,0,0,0,0,0.15,0.0392
+1859,Dejan Kulusevski,Tottenham,Midfield,0,0,0,0,0.15,0.1098
+2041,Rodrigo Bentancur,Tottenham,Midfield,0,0,0,0,0.15,0.1098
+2563,Sandro Tonali,Tottenham,Midfield,0,0,0,0,0.15,0.1098
+3992,James Maddison,Tottenham,Midfield,0,0,0,0,0.15,0.1098
+119265,Conor Gallagher,Tottenham,Midfield,1,0,0,11,0.95,0.1082
+148289,Xavi Simons,Tottenham,Midfield,0,0,0,0,0.15,0.1098
+187216,Mateus Fernandes,Tottenham,Midfield,0,0,0,0,0.15,0.1098
+193622,Lucas Bergvall,Tottenham,Midfield,0,0,0,0,0.15,0.1098
+7878,Dominic Solanke,Tottenham,Offence,2,1,0,11,0.95,0.2306
+8133,Richarlison,Tottenham,Offence,0,0,0,0,0.15,0.251
+66896,Omar Marmoush,Tottenham,Offence,0,0,0,0,0.15,0.251
+77399,Mohammed Kudus,Tottenham,Offence,0,0,0,0,0.15,0.251
+98978,Mykhailo Mudryk,Tottenham,Offence,0,0,0,0,0.15,0.251
+146352,Sávio,Tottenham,Offence,0,0,0,0,0.15,0.251
+171977,Mathys Tel,Tottenham,Offence,0,0,0,0,0.15,0.251
+184999,Wilson Odobert,Tottenham,Offence,0,0,0,0,0.15,0.251
 3308,Jack Butland,Hull City,Goalkeeper,0,0,0,0,0.03,0.001
 6300,Dillon Phillips,Hull City,Goalkeeper,0,0,0,0,0.03,0.001
 170812,Konstantinos Tzolakis,Hull City,Goalkeeper,0,0,0,0,0.03,0.001
@@ -325,110 +325,110 @@ player_id,player_name,team,position,goals,assists,penalties,appearances,start_pr
 211740,Ilyas Ansah,Hull City,Offence,0,0,0,0,0.15,0.256
 213033,Robinio Vaz,Hull City,Offence,0,0,0,0,0.15,0.256
 213072,Mohamed Belloumi,Hull City,Offence,3,2,0,9,0.9,0.328
-5315,Alex Cairns,Leeds,Goalkeeper,0,0,0,0,0.03,0.001
-9438,Michael Zetterer,Leeds,Goalkeeper,0,0,0,0,0.03,0.001
-153874,James Trafford,Leeds,Goalkeeper,0,0,0,0,0.03,0.001
-3475,Nico Elvedi,Leeds,Defence,0,0,0,0,0.15,0.04
-4184,Jayden Bogle,Leeds,Defence,2,0,0,10,0.95,0.1437
-5613,James Justin,Leeds,Defence,1,0,0,10,0.95,0.0813
-5714,Joe Rodon,Leeds,Defence,0,0,0,0,0.15,0.04
-31531,Gabriel Gudmundsson,Leeds,Defence,0,0,0,0,0.15,0.04
-74688,Jaka Bijol,Leeds,Defence,0,0,0,0,0.15,0.04
-136721,Melvin Bard,Leeds,Defence,0,0,0,0,0.15,0.04
-189153,Tarik Muharemović,Leeds,Defence,0,0,0,0,0.15,0.04
-4955,Sean Longstaff,Leeds,Midfield,0,0,0,0,0.15,0.112
-7815,Ethan Ampadu,Leeds,Midfield,0,0,0,0,0.15,0.112
-49105,Ao Tanaka,Leeds,Midfield,0,0,0,0,0.15,0.112
-65843,Anton Stach,Leeds,Midfield,1,0,0,9,0.9,0.1227
-75284,Ilia Gruev,Leeds,Midfield,0,0,0,0,0.15,0.112
-113262,Brenden Aaronson,Leeds,Midfield,0,0,0,0,0.15,0.112
-7839,Dominic Calvert-Lewin,Leeds,Offence,3,1,0,10,0.95,0.3075
-7892,Lukas Nmecha,Leeds,Offence,0,0,0,0,0.15,0.256
-7974,Daniel James,Leeds,Offence,0,0,0,0,0.15,0.256
-11777,Harry Wilson,Leeds,Offence,0,0,0,0,0.15,0.256
-16058,Noah Okafor,Leeds,Offence,2,0,0,9,0.9,0.2613
-185178,Mateo Fernandez,Leeds,Offence,0,0,0,0,0.15,0.256
-185882,Jean Bahoya,Leeds,Offence,0,0,0,0,0.15,0.256
-3954,David Button,Ipswich,Goalkeeper,0,0,0,0,0.03,0.001
-4867,Christian Walton,Ipswich,Goalkeeper,0,0,0,0,0.03,0.001
-8011,Alex Palmer,Ipswich,Goalkeeper,0,0,0,0,0.03,0.001
-9814,Kjell Scherpen,Ipswich,Goalkeeper,0,0,0,0,0.03,0.001
-4017,Darnell Furlong,Ipswich,Defence,0,0,0,0,0.15,0.04
-8296,Issa Diop,Ipswich,Defence,0,0,0,0,0.15,0.04
-25650,Dara O'Shea,Ipswich,Defence,0,0,0,0,0.15,0.04
-34871,Cédric Kipré,Ipswich,Defence,0,0,0,0,0.15,0.04
-99120,Leif Davis,Ipswich,Defence,2,1,0,10,0.95,0.1437
-125651,Jacob Greaves,Ipswich,Defence,0,0,0,0,0.15,0.04
-270889,Abdoul Ouattara,Ipswich,Defence,0,0,0,0,0.15,0.04
-5999,Jack Taylor,Ipswich,Midfield,0,0,0,0,0.15,0.112
-7566,Azor Matusiwa,Ipswich,Midfield,0,0,0,0,0.15,0.112
-11720,Exequiel Palacios,Ipswich,Midfield,0,0,0,0,0.15,0.112
-32938,Saša Lukić,Ipswich,Midfield,0,0,0,0,0.15,0.112
-37560,Florentino,Ipswich,Midfield,0,0,0,0,0.15,0.112
-140245,Marcelino Núñez,Ipswich,Midfield,0,0,0,0,0.15,0.112
-152437,Anis Mehmeti,Ipswich,Midfield,0,0,0,0,0.15,0.112
-168949,Julio Enciso,Ipswich,Midfield,2,2,0,10,0.95,0.1775
-4158,Jack Clarke,Ipswich,Offence,2,1,1,10,0.95,0.325
-9053,Chuba Akpom,Ipswich,Offence,1,0,0,9,0.9,0.1947
-44017,Daizen Maeda,Ipswich,Offence,0,0,0,0,0.15,0.256
-67893,Zian Flemming,Ipswich,Offence,2,0,1,8,0.8,0.36
-172632,Jaden Philogene-Bidace,Ipswich,Offence,0,0,0,0,0.15,0.256
-176628,Emersonn,Ipswich,Offence,2,1,0,10,0.95,0.245
-176777,Kasey McAteer,Ipswich,Offence,0,0,0,0,0.15,0.256
-187162,Abdul Issahaku,Ipswich,Offence,0,0,0,0,0.15,0.256
-230057,Sindre Egeli,Ipswich,Offence,0,0,0,0,0.15,0.256
-1299,John,Nottingham Forest,Goalkeeper,0,0,0,0,0.03,0.001
-3643,Matz Sels,Nottingham Forest,Goalkeeper,0,0,0,0,0.03,0.001
-81055,Steven Benda,Nottingham Forest,Goalkeeper,0,0,0,0,0.03,0.001
-1775,Nikola Milenković,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-3386,Ola Aina,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-22010,Daniel Muñoz,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-133765,Neco Williams,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-144361,Luca Netz,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-179782,Jair Paula,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-191730,Nicolò Savona,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-192637,Murillo,Nottingham Forest,Defence,0,0,0,0,0.15,0.04
-4091,Morgan Gibbs-White,Nottingham Forest,Midfield,1,3,1,9,0.9,0.2027
-5435,Ryan Yates,Nottingham Forest,Midfield,0,0,0,0,0.15,0.112
-8307,Ibrahim Sangaré,Nottingham Forest,Midfield,0,0,0,0,0.15,0.112
-16344,Xaver Schlager,Nottingham Forest,Midfield,0,0,0,0,0.15,0.112
-46346,Nicolás Domínguez,Nottingham Forest,Midfield,0,0,0,0,0.15,0.112
-172956,James McAtee,Nottingham Forest,Midfield,0,0,0,0,0.15,0.112
-7816,Callum Hudson-Odoi,Nottingham Forest,Offence,0,0,0,0,0.15,0.256
-8057,Chris Wood,Nottingham Forest,Offence,0,0,0,0,0.15,0.256
-77641,Dan Ndoye,Nottingham Forest,Offence,2,0,0,10,0.95,0.245
-130668,Arnaud Kalimuendo,Nottingham Forest,Offence,0,0,0,0,0.15,0.256
-151095,Liam Delap,Nottingham Forest,Offence,3,0,0,9,0.9,0.328
-256339,Igor Jesus,Nottingham Forest,Offence,1,0,0,6,0.6,0.2433
-5457,Dean Henderson,Crystal Palace,Goalkeeper,0,0,0,0,0.03,0.001
-6413,Remi Matthews,Crystal Palace,Goalkeeper,0,0,0,0,0.03,0.001
-8420,Walter Benítez,Crystal Palace,Goalkeeper,0,0,0,0,0.03,0.001
-813,Axel Disasi,Crystal Palace,Defence,0,0,0,0,0.15,0.04
-8065,Ben Chilwell,Crystal Palace,Defence,1,0,0,6,0.6,0.1083
-9034,Takehiro Tomiyasu,Crystal Palace,Defence,0,0,0,0,0.15,0.04
-99856,Chris Richards,Crystal Palace,Defence,0,0,0,0,0.15,0.04
-137068,Tyrick Mitchell,Crystal Palace,Defence,2,0,0,10,0.95,0.1437
-146986,Óscar Mingueza,Crystal Palace,Defence,0,0,0,0,0.15,0.04
-150948,Chadi Riad,Crystal Palace,Defence,0,0,0,0,0.15,0.04
-213425,Anan Khalaili,Crystal Palace,Defence,1,0,0,10,0.95,0.0813
-260271,Jaydee Canvot,Crystal Palace,Defence,0,0,0,0,0.15,0.04
-263661,Honest Ahanor,Crystal Palace,Defence,0,0,0,0,0.15,0.04
-3737,Jefferson Lerma,Crystal Palace,Midfield,0,0,0,0,0.15,0.112
-6716,Daichi Kamada,Crystal Palace,Midfield,0,0,0,0,0.15,0.112
-8124,Will Hughes,Crystal Palace,Midfield,0,0,0,0,0.15,0.112
-74677,Cheick Doucouré,Crystal Palace,Midfield,0,0,0,0,0.15,0.112
-97536,Quinten Timber,Crystal Palace,Midfield,0,0,0,0,0.15,0.112
-191396,Adam Wharton,Crystal Palace,Midfield,0,0,0,0,0.15,0.112
-303053,Nathanael Kalembo,Crystal Palace,Midfield,0,0,0,0,0.15,0.112
-641,Jean-Philippe Mateta,Crystal Palace,Offence,0,0,0,0,0.15,0.256
-3638,Ismaïla Sarr,Crystal Palace,Offence,0,0,0,0,0.15,0.256
-7800,Eddie Nketiah,Crystal Palace,Offence,0,0,0,0,0.15,0.256
-11623,Dwight McNeil,Crystal Palace,Offence,0,0,0,0,0.15,0.256
-128710,Evann Guessand,Crystal Palace,Offence,0,0,0,0,0.15,0.256
-152505,Yeremi Pino,Crystal Palace,Offence,0,0,0,0,0.15,0.256
-179319,Darío Osorio,Crystal Palace,Offence,0,0,0,0,0.15,0.256
-213269,Jørgen Strand Larsen,Crystal Palace,Offence,1,0,0,8,0.8,0.2086
-224618,Zavier Gozo,Crystal Palace,Offence,0,0,0,0,0.15,0.256
+5315,Alex Cairns,Leeds,Goalkeeper,0,0,0,0,0.03,0.0009
+9438,Michael Zetterer,Leeds,Goalkeeper,0,0,0,0,0.03,0.0009
+153874,James Trafford,Leeds,Goalkeeper,0,0,0,0,0.03,0.0009
+3475,Nico Elvedi,Leeds,Defence,0,0,0,0,0.15,0.0392
+4184,Jayden Bogle,Leeds,Defence,2,0,0,11,0.95,0.1353
+5613,James Justin,Leeds,Defence,0,0,0,0,0.15,0.0392
+5714,Joe Rodon,Leeds,Defence,0,0,0,0,0.15,0.0392
+31531,Gabriel Gudmundsson,Leeds,Defence,0,0,0,0,0.15,0.0392
+74688,Jaka Bijol,Leeds,Defence,0,0,0,0,0.15,0.0392
+136721,Melvin Bard,Leeds,Defence,0,0,0,0,0.15,0.0392
+189153,Tarik Muharemović,Leeds,Defence,0,0,0,0,0.15,0.0392
+4955,Sean Longstaff,Leeds,Midfield,0,0,0,0,0.15,0.1098
+7815,Ethan Ampadu,Leeds,Midfield,0,0,0,0,0.15,0.1098
+49105,Ao Tanaka,Leeds,Midfield,0,0,0,0,0.15,0.1098
+65843,Anton Stach,Leeds,Midfield,1,0,0,10,0.909,0.115
+75284,Ilia Gruev,Leeds,Midfield,0,0,0,0,0.15,0.1098
+113262,Brenden Aaronson,Leeds,Midfield,0,0,0,0,0.15,0.1098
+7839,Dominic Calvert-Lewin,Leeds,Offence,4,2,1,11,0.95,0.4282
+7892,Lukas Nmecha,Leeds,Offence,0,0,0,0,0.15,0.251
+7974,Daniel James,Leeds,Offence,0,0,0,0,0.15,0.251
+11777,Harry Wilson,Leeds,Offence,0,0,0,0,0.15,0.251
+16058,Noah Okafor,Leeds,Offence,4,0,0,10,0.909,0.37
+185178,Mateo Fernandez,Leeds,Offence,0,0,0,0,0.15,0.251
+185882,Jean Bahoya,Leeds,Offence,0,0,0,0,0.15,0.251
+3954,David Button,Ipswich,Goalkeeper,0,0,0,0,0.03,0.0009
+4867,Christian Walton,Ipswich,Goalkeeper,0,0,0,0,0.03,0.0009
+8011,Alex Palmer,Ipswich,Goalkeeper,0,0,0,0,0.03,0.0009
+9814,Kjell Scherpen,Ipswich,Goalkeeper,0,0,0,0,0.03,0.0009
+4017,Darnell Furlong,Ipswich,Defence,0,0,0,0,0.15,0.0392
+8296,Issa Diop,Ipswich,Defence,0,0,0,0,0.15,0.0392
+25650,Dara O'Shea,Ipswich,Defence,0,0,0,0,0.15,0.0392
+34871,Cédric Kipré,Ipswich,Defence,0,0,0,0,0.15,0.0392
+99120,Leif Davis,Ipswich,Defence,2,1,0,11,0.95,0.1353
+125651,Jacob Greaves,Ipswich,Defence,0,0,0,0,0.15,0.0392
+270889,Abdoul Ouattara,Ipswich,Defence,0,0,0,0,0.15,0.0392
+5999,Jack Taylor,Ipswich,Midfield,0,0,0,0,0.15,0.1098
+7566,Azor Matusiwa,Ipswich,Midfield,0,0,0,0,0.15,0.1098
+11720,Exequiel Palacios,Ipswich,Midfield,0,0,0,0,0.15,0.1098
+32938,Saša Lukić,Ipswich,Midfield,0,0,0,0,0.15,0.1098
+37560,Florentino,Ipswich,Midfield,0,0,0,0,0.15,0.1098
+140245,Marcelino Núñez,Ipswich,Midfield,0,0,0,0,0.15,0.1098
+152437,Anis Mehmeti,Ipswich,Midfield,0,0,0,0,0.15,0.1098
+168949,Julio Enciso,Ipswich,Midfield,2,2,0,11,0.95,0.1671
+4158,Jack Clarke,Ipswich,Offence,2,1,1,11,0.95,0.3106
+9053,Chuba Akpom,Ipswich,Offence,1,0,0,10,0.909,0.1825
+44017,Daizen Maeda,Ipswich,Offence,0,0,0,0,0.15,0.251
+67893,Zian Flemming,Ipswich,Offence,2,0,1,9,0.818,0.3413
+172632,Jaden Philogene-Bidace,Ipswich,Offence,0,0,0,0,0.15,0.251
+176628,Emersonn,Ipswich,Offence,2,1,0,11,0.95,0.2306
+176777,Kasey McAteer,Ipswich,Offence,0,0,0,0,0.15,0.251
+187162,Abdul Issahaku,Ipswich,Offence,0,0,0,0,0.15,0.251
+230057,Sindre Egeli,Ipswich,Offence,0,0,0,0,0.15,0.251
+1299,John,Nottingham Forest,Goalkeeper,0,0,0,0,0.03,0.0009
+3643,Matz Sels,Nottingham Forest,Goalkeeper,0,0,0,0,0.03,0.0009
+81055,Steven Benda,Nottingham Forest,Goalkeeper,0,0,0,0,0.03,0.0009
+1775,Nikola Milenković,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+3386,Ola Aina,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+22010,Daniel Muñoz,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+133765,Neco Williams,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+144361,Luca Netz,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+179782,Jair Paula,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+191730,Nicolò Savona,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+192637,Murillo,Nottingham Forest,Defence,0,0,0,0,0.15,0.0392
+4091,Morgan Gibbs-White,Nottingham Forest,Midfield,1,3,1,10,0.909,0.195
+5435,Ryan Yates,Nottingham Forest,Midfield,0,0,0,0,0.15,0.1098
+8307,Ibrahim Sangaré,Nottingham Forest,Midfield,0,0,0,0,0.15,0.1098
+16344,Xaver Schlager,Nottingham Forest,Midfield,0,0,0,0,0.15,0.1098
+46346,Nicolás Domínguez,Nottingham Forest,Midfield,0,0,0,0,0.15,0.1098
+172956,James McAtee,Nottingham Forest,Midfield,0,0,0,0,0.15,0.1098
+7816,Callum Hudson-Odoi,Nottingham Forest,Offence,0,0,0,0,0.15,0.251
+8057,Chris Wood,Nottingham Forest,Offence,0,0,0,0,0.15,0.251
+77641,Dan Ndoye,Nottingham Forest,Offence,2,0,0,11,0.95,0.2306
+130668,Arnaud Kalimuendo,Nottingham Forest,Offence,0,0,0,0,0.15,0.251
+151095,Liam Delap,Nottingham Forest,Offence,3,0,0,10,0.909,0.3075
+256339,Igor Jesus,Nottingham Forest,Offence,1,0,0,7,0.636,0.2246
+5457,Dean Henderson,Crystal Palace,Goalkeeper,0,0,0,0,0.03,0.0009
+6413,Remi Matthews,Crystal Palace,Goalkeeper,0,0,0,0,0.03,0.0009
+8420,Walter Benítez,Crystal Palace,Goalkeeper,0,0,0,0,0.03,0.0009
+813,Axel Disasi,Crystal Palace,Defence,0,0,0,0,0.15,0.0392
+8065,Ben Chilwell,Crystal Palace,Defence,1,0,0,7,0.636,0.1
+9034,Takehiro Tomiyasu,Crystal Palace,Defence,0,0,0,0,0.15,0.0392
+99856,Chris Richards,Crystal Palace,Defence,0,0,0,0,0.15,0.0392
+137068,Tyrick Mitchell,Crystal Palace,Defence,2,0,0,11,0.95,0.1353
+146986,Óscar Mingueza,Crystal Palace,Defence,0,0,0,0,0.15,0.0392
+150948,Chadi Riad,Crystal Palace,Defence,0,0,0,0,0.15,0.0392
+213425,Anan Khalaili,Crystal Palace,Defence,1,0,0,11,0.95,0.0765
+260271,Jaydee Canvot,Crystal Palace,Defence,0,0,0,0,0.15,0.0392
+263661,Honest Ahanor,Crystal Palace,Defence,0,0,0,0,0.15,0.0392
+3737,Jefferson Lerma,Crystal Palace,Midfield,0,0,0,0,0.15,0.1098
+6716,Daichi Kamada,Crystal Palace,Midfield,0,0,0,0,0.15,0.1098
+8124,Will Hughes,Crystal Palace,Midfield,0,0,0,0,0.15,0.1098
+74677,Cheick Doucouré,Crystal Palace,Midfield,0,0,0,0,0.15,0.1098
+97536,Quinten Timber,Crystal Palace,Midfield,0,0,0,0,0.15,0.1098
+191396,Adam Wharton,Crystal Palace,Midfield,0,0,0,0,0.15,0.1098
+303053,Nathanael Kalembo,Crystal Palace,Midfield,0,0,0,0,0.15,0.1098
+641,Jean-Philippe Mateta,Crystal Palace,Offence,0,0,0,0,0.15,0.251
+3638,Ismaïla Sarr,Crystal Palace,Offence,0,0,0,0,0.15,0.251
+7800,Eddie Nketiah,Crystal Palace,Offence,0,0,0,0,0.15,0.251
+11623,Dwight McNeil,Crystal Palace,Offence,0,0,0,0,0.15,0.251
+128710,Evann Guessand,Crystal Palace,Offence,0,0,0,0,0.15,0.251
+152505,Yeremi Pino,Crystal Palace,Offence,2,1,0,11,0.95,0.2306
+179319,Darío Osorio,Crystal Palace,Offence,0,0,0,0,0.15,0.251
+213269,Jørgen Strand Larsen,Crystal Palace,Offence,2,1,0,9,0.818,0.2613
+224618,Zavier Gozo,Crystal Palace,Offence,0,0,0,0,0.15,0.251
 4040,Jason Steele,Brighton,Goalkeeper,0,0,0,0,0.03,0.001
 126870,Bart Verbruggen,Brighton,Goalkeeper,0,0,0,0,0.03,0.001
 140203,Thomas McGill,Brighton,Goalkeeper,0,0,0,0,0.03,0.001
@@ -439,7 +439,7 @@ player_id,player_name,team,position,goals,assists,penalties,appearances,start_pr
 61968,Michael Svoboda,Brighton,Defence,0,0,0,0,0.15,0.04
 97505,Mats Wieffer,Brighton,Defence,0,0,0,0,0.15,0.04
 142075,Maxim De Cuyper,Brighton,Defence,2,3,0,10,0.95,0.1437
-147891,Jaouen Hadjam,Brighton,Defence,1,0,0,9,0.9,0.0867
+147891,Jaouen Hadjam,Brighton,Defence,0,0,0,0,0.15,0.04
 185116,Costinha,Brighton,Defence,0,0,0,0,0.15,0.04
 216835,Luka Vušković,Brighton,Defence,1,0,0,10,0.95,0.0813
 3974,Matt O'Riley,Brighton,Midfield,0,0,0,0,0.15,0.112
@@ -488,60 +488,60 @@ player_id,player_name,team,position,goals,assists,penalties,appearances,start_pr
 177305,Dango Ouattara,Brentford,Offence,0,0,0,0,0.15,0.256
 213296,Gustavo Gomes,Brentford,Offence,0,0,0,0,0.15,0.256
 213518,Kaye Furo,Brentford,Offence,0,0,0,0,0.15,0.256
-8079,Fraser Forster,Bournemouth,Goalkeeper,0,0,0,0,0.03,0.001
-41381,Michele Di Gregorio,Bournemouth,Goalkeeper,0,0,0,0,0.03,0.001
-121765,Đorđe Petrović,Bournemouth,Goalkeeper,0,0,0,0,0.03,0.001
-8231,Adam Smith,Bournemouth,Defence,0,0,0,0,0.15,0.04
-80765,Max Aarons,Bournemouth,Defence,0,0,0,0,0.15,0.04
-82145,James Hill,Bournemouth,Defence,0,0,0,0,0.15,0.04
-98745,Bafodé Diakité,Bournemouth,Defence,0,0,0,0,0.15,0.04
-113335,Julian Araujo,Bournemouth,Defence,0,0,0,0,0.15,0.04
-135482,Adrien Truffert,Bournemouth,Defence,0,0,0,0,0.15,0.04
-180038,Juanlu,Bournemouth,Defence,0,0,0,0,0.15,0.04
-183583,Julio Soler,Bournemouth,Defence,0,0,0,0,0.15,0.04
-185610,Antonio Silva,Bournemouth,Defence,0,0,0,0,0.15,0.04
-227046,Veljko Milosavljević,Bournemouth,Defence,0,0,0,0,0.15,0.04
-3327,Lewis Cook,Bournemouth,Midfield,0,0,0,0,0.15,0.112
-7561,Justin Kluivert,Bournemouth,Midfield,1,2,0,8,0.8,0.1314
-34495,Ryan Christie,Bournemouth,Midfield,0,0,0,0,0.15,0.112
-77596,Tyler Adams,Bournemouth,Midfield,0,0,0,0,0.15,0.112
-161088,Alex Scott,Bournemouth,Midfield,1,0,0,6,0.6,0.1533
-192316,Alex Toth,Bournemouth,Midfield,0,0,0,0,0.15,0.112
-4321,David Brooks,Bournemouth,Offence,0,0,0,0,0.15,0.256
-6396,Marcus Tavernier,Bournemouth,Offence,5,0,0,10,0.95,0.4325
-131260,Evanilson,Bournemouth,Offence,5,4,0,10,0.95,0.4325
-137047,Amine Adli,Bournemouth,Offence,0,0,0,0,0.15,0.256
-169191,Daniel Jebbison,Bournemouth,Offence,0,0,0,0,0.15,0.256
-176789,Ben Doak,Bournemouth,Offence,0,0,0,0,0.15,0.256
-189369,Alvaro Rodriguez,Bournemouth,Offence,0,0,0,0,0.15,0.256
-203356,Rayan,Bournemouth,Offence,0,0,0,0,0.15,0.256
-204241,Eli Kroupi,Bournemouth,Offence,0,0,0,0,0.15,0.256
-4418,Daniel Bentley,Coventry,Goalkeeper,0,0,0,0,0.03,0.001
-5347,Ben Wilson,Coventry,Goalkeeper,0,0,0,0,0.03,0.001
-171498,Carl Rushworth,Coventry,Goalkeeper,0,0,0,0,0.03,0.001
-4015,Jake Bidwell,Coventry,Defence,0,0,0,0,0.15,0.04
-4235,Luke Woolfenden,Coventry,Defence,0,0,0,0,0.15,0.04
-4334,Ethan Pinnock,Coventry,Defence,0,0,0,0,0.15,0.04
-6308,Jay Dasilva,Coventry,Defence,1,1,0,10,0.95,0.0813
-55048,Milan van Ewijk,Coventry,Defence,0,0,0,0,0.15,0.04
-130044,Joel Latibeaudiere,Coventry,Defence,0,0,0,0,0.15,0.04
-144782,Bobby Thomas,Coventry,Defence,0,0,0,0,0.15,0.04
-169297,Aurele Amenda,Coventry,Defence,0,0,0,0,0.15,0.04
-171509,Kaine Kesler,Coventry,Defence,0,0,0,0,0.15,0.04
-286320,Stephen Mfuni,Coventry,Defence,0,0,0,0,0.15,0.04
-6358,Matt Grimes,Coventry,Midfield,0,0,0,0,0.15,0.112
-9623,Gustavo Hamer,Coventry,Midfield,0,0,0,0,0.15,0.112
-24207,Victor Torp,Coventry,Midfield,0,0,0,0,0.15,0.112
-24210,Frank Onyeka,Coventry,Midfield,0,0,0,0,0.15,0.112
-83372,Josh Eccles,Coventry,Midfield,0,0,0,0,0.15,0.112
-114123,Jack Rudoni,Coventry,Midfield,3,0,1,10,0.95,0.32
-262187,Caleb Yirenkyi,Coventry,Midfield,0,0,0,0,0.15,0.112
-6009,Ephron Mason-Clark,Coventry,Offence,0,0,0,0,0.15,0.256
-6389,Brandon Thomas-Asante,Coventry,Offence,0,0,0,0,0.15,0.256
-9218,Taiwo Awoniyi,Coventry,Offence,0,0,0,0,0.15,0.256
-10076,Haji Wright,Coventry,Offence,0,0,0,0,0.15,0.256
-80175,Yann Gboho,Coventry,Offence,0,0,0,0,0.15,0.256
-113632,Tatsuhiro Sakamoto,Coventry,Offence,0,0,0,0,0.15,0.256
-146122,Ellis Simms,Coventry,Offence,0,0,0,0,0.15,0.256
-170394,Loum Tchaouna,Coventry,Offence,0,0,0,0,0.15,0.256
-213712,Sidiki Cherif,Coventry,Offence,0,0,0,0,0.15,0.256
+8079,Fraser Forster,Bournemouth,Goalkeeper,0,0,0,0,0.03,0.0009
+41381,Michele Di Gregorio,Bournemouth,Goalkeeper,0,0,0,0,0.03,0.0009
+121765,Đorđe Petrović,Bournemouth,Goalkeeper,0,0,0,0,0.03,0.0009
+8231,Adam Smith,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+80765,Max Aarons,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+82145,James Hill,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+98745,Bafodé Diakité,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+113335,Julian Araujo,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+135482,Adrien Truffert,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+180038,Juanlu,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+183583,Julio Soler,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+185610,Antonio Silva,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+227046,Veljko Milosavljević,Bournemouth,Defence,0,0,0,0,0.15,0.0392
+3327,Lewis Cook,Bournemouth,Midfield,0,0,0,0,0.15,0.1098
+7561,Justin Kluivert,Bournemouth,Midfield,2,2,0,9,0.818,0.1893
+34495,Ryan Christie,Bournemouth,Midfield,0,0,0,0,0.15,0.1098
+77596,Tyler Adams,Bournemouth,Midfield,0,0,0,0,0.15,0.1098
+161088,Alex Scott,Bournemouth,Midfield,1,0,0,7,0.636,0.1415
+192316,Alex Toth,Bournemouth,Midfield,0,0,0,0,0.15,0.1098
+4321,David Brooks,Bournemouth,Offence,0,0,0,0,0.15,0.251
+6396,Marcus Tavernier,Bournemouth,Offence,5,1,0,11,0.95,0.4071
+131260,Evanilson,Bournemouth,Offence,6,4,0,11,0.95,0.4659
+137047,Amine Adli,Bournemouth,Offence,0,0,0,0,0.15,0.251
+169191,Daniel Jebbison,Bournemouth,Offence,0,0,0,0,0.15,0.251
+176789,Ben Doak,Bournemouth,Offence,0,0,0,0,0.15,0.251
+189369,Alvaro Rodriguez,Bournemouth,Offence,0,0,0,0,0.15,0.251
+203356,Rayan,Bournemouth,Offence,0,0,0,0,0.15,0.251
+204241,Eli Kroupi,Bournemouth,Offence,0,0,0,0,0.15,0.251
+4418,Daniel Bentley,Coventry,Goalkeeper,0,0,0,0,0.03,0.0009
+5347,Ben Wilson,Coventry,Goalkeeper,0,0,0,0,0.03,0.0009
+171498,Carl Rushworth,Coventry,Goalkeeper,0,0,0,0,0.03,0.0009
+4015,Jake Bidwell,Coventry,Defence,0,0,0,0,0.15,0.0392
+4235,Luke Woolfenden,Coventry,Defence,0,0,0,0,0.15,0.0392
+4334,Ethan Pinnock,Coventry,Defence,0,0,0,0,0.15,0.0392
+6308,Jay Dasilva,Coventry,Defence,0,0,0,0,0.15,0.0392
+55048,Milan van Ewijk,Coventry,Defence,0,0,0,0,0.15,0.0392
+130044,Joel Latibeaudiere,Coventry,Defence,0,0,0,0,0.15,0.0392
+144782,Bobby Thomas,Coventry,Defence,0,0,0,0,0.15,0.0392
+169297,Aurele Amenda,Coventry,Defence,0,0,0,0,0.15,0.0392
+171509,Kaine Kesler,Coventry,Defence,0,0,0,0,0.15,0.0392
+286320,Stephen Mfuni,Coventry,Defence,0,0,0,0,0.15,0.0392
+6358,Matt Grimes,Coventry,Midfield,0,0,0,0,0.15,0.1098
+9623,Gustavo Hamer,Coventry,Midfield,0,0,0,0,0.15,0.1098
+24207,Victor Torp,Coventry,Midfield,0,0,0,0,0.15,0.1098
+24210,Frank Onyeka,Coventry,Midfield,0,0,0,0,0.15,0.1098
+83372,Josh Eccles,Coventry,Midfield,0,0,0,0,0.15,0.1098
+114123,Jack Rudoni,Coventry,Midfield,3,2,1,11,0.95,0.3059
+262187,Caleb Yirenkyi,Coventry,Midfield,0,0,0,0,0.15,0.1098
+6009,Ephron Mason-Clark,Coventry,Offence,0,0,0,0,0.15,0.251
+6389,Brandon Thomas-Asante,Coventry,Offence,0,0,0,0,0.15,0.251
+9218,Taiwo Awoniyi,Coventry,Offence,2,0,0,9,0.818,0.2613
+10076,Haji Wright,Coventry,Offence,0,0,0,0,0.15,0.251
+80175,Yann Gboho,Coventry,Offence,0,0,0,0,0.15,0.251
+113632,Tatsuhiro Sakamoto,Coventry,Offence,2,0,0,11,0.95,0.2306
+146122,Ellis Simms,Coventry,Offence,0,0,0,0,0.15,0.251
+170394,Loum Tchaouna,Coventry,Offence,0,0,0,0,0.15,0.251
+213712,Sidiki Cherif,Coventry,Offence,0,0,0,0,0.15,0.251
