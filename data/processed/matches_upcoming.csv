@@ -1,6 +1,4 @@
 source,apifb_fixture_id,season,date,matchday,status,home_team,away_team,home_goals,away_goals,result
-football_data,,2026,2026-11-22 14:00:00+00:00,Regular Season - 11,TIMED,Hull City,Brighton,,,
-football_data,,2026,2026-11-22 16:30:00+00:00,Regular Season - 11,TIMED,Liverpool,Manchester United,,,
 football_data,,2026,2026-11-23 20:00:00+00:00,Regular Season - 11,TIMED,Brentford,Everton,,,
 football_data,,2026,2026-11-27 20:00:00+00:00,Regular Season - 12,TIMED,Nottingham Forest,Chelsea,,,
 football_data,,2026,2026-11-28 15:00:00+00:00,Regular Season - 12,TIMED,Manchester United,Brentford,,,
