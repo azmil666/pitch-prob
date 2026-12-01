@@ -15,7 +15,7 @@
     "id": 2502,
     "startDate": "2026-08-21",
     "endDate": "2027-05-30",
-    "currentMatchday": 12,
+    "currentMatchday": 13,
     "winner": null
   },
   "scorers": [
@@ -1881,6 +1881,37 @@
     },
     {
       "player": {
+        "id": 102603,
+        "name": "Enzo Fern\u00e1ndez",
+        "firstName": "Enzo",
+        "lastName": "Fern\u00e1ndez",
+        "dateOfBirth": "2001-01-17",
+        "nationality": "Argentina",
+        "section": "Midfield",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-06-01T11:16:29Z"
+      },
+      "team": {
+        "id": 65,
+        "name": "Manchester City FC",
+        "shortName": "Man City",
+        "tla": "MCI",
+        "crest": "https://crests.football-data.org/65.png",
+        "address": "SportCity Manchester M11 3FF",
+        "website": "https://www.mancity.com",
+        "founded": 1880,
+        "clubColors": "Sky Blue / White",
+        "venue": "Etihad Stadium",
+        "lastUpdated": "2022-02-10T19:48:37Z"
+      },
+      "playedMatches": 11,
+      "goals": 2,
+      "assists": null,
+      "penalties": null
+    },
+    {
+      "player": {
         "id": 4417,
         "name": "Antoine Semenyo",
         "firstName": "Antoine",
@@ -3084,37 +3115,6 @@
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
       "playedMatches": 10,
-      "goals": 1,
-      "assists": null,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 249312,
-        "name": "Bazoumana Tour\u00e9",
-        "firstName": "Bazoumana",
-        "lastName": "Tour\u00e9",
-        "dateOfBirth": "2006-03-02",
-        "nationality": "Ivory Coast",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-06-01T11:16:32Z"
-      },
-      "team": {
-        "id": 67,
-        "name": "Newcastle United FC",
-        "shortName": "Newcastle",
-        "tla": "NEW",
-        "crest": "https://crests.football-data.org/67.png",
-        "address": "Sports Direct Arena Newcastle upon Tyne NE1 4ST",
-        "website": "http://www.nufc.co.uk",
-        "founded": 1881,
-        "clubColors": "Black / White",
-        "venue": "St. James' Park",
-        "lastUpdated": "2022-09-28T18:51:07Z"
-      },
-      "playedMatches": 11,
       "goals": 1,
       "assists": null,
       "penalties": null

@@ -1,5 +1,4 @@
 source,apifb_fixture_id,season,date,matchday,status,home_team,away_team,home_goals,away_goals,result
-football_data,,2026,2026-11-29 16:30:00+00:00,Regular Season - 12,IN_PLAY,Arsenal,Manchester City,1.0,1.0,
 football_data,,2026,2026-12-01 20:00:00+00:00,Regular Season - 13,TIMED,Coventry,Ipswich,,,
 football_data,,2026,2026-12-02 19:30:00+00:00,Regular Season - 13,TIMED,Liverpool,Sunderland,,,
 football_data,,2026,2026-12-02 19:30:00+00:00,Regular Season - 13,TIMED,Hull City,Nottingham Forest,,,

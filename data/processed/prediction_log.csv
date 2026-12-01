@@ -18,7 +18,7 @@ match_id,date,home_team,away_team,logged_at,status,pred_home_prob,pred_draw_prob
 2026-11-29_Brighton_vs_Newcastle,2026-11-29T14:05:00+00:00,Brighton,Newcastle,2026-11-22T03:21:37.433847+00:00,GRADED,0.5169,0.2373,0.2458,H,1-1,1.9,1.26,Pascal Groß,0.2694,0,1,A,False,False,1.4032
 2026-11-29_Sunderland_vs_Tottenham,2026-11-29T14:05:00+00:00,Sunderland,Tottenham,2026-11-22T03:21:37.433847+00:00,GRADED,0.3654,0.2986,0.336,H,1-1,1.2,1.14,Enzo Le Fée,0.2496,0,2,A,False,False,1.0906
 2026-11-29_Crystal Palace_vs_Hull City,2026-11-29T14:05:00+00:00,Crystal Palace,Hull City,2026-11-22T03:21:37.433847+00:00,GRADED,0.3395,0.3152,0.3453,A,1-1,1.06,1.07,Oliver McBurnie,0.2345,2,3,A,True,False,1.0633
-2026-11-29_Arsenal_vs_Manchester City,2026-11-29T16:30:00+00:00,Arsenal,Manchester City,2026-11-22T03:21:37.433847+00:00,PENDING,0.4798,0.2759,0.2444,H,1-1,1.5,1.0,Erling Haaland,0.3258,,,,,,
+2026-11-29_Arsenal_vs_Manchester City,2026-11-29T16:30:00+00:00,Arsenal,Manchester City,2026-11-22T03:21:37.433847+00:00,GRADED,0.4798,0.2759,0.2444,H,1-1,1.5,1.0,Erling Haaland,0.3258,2,2,D,False,False,1.2877
 2026-12-01_Coventry_vs_Ipswich,2026-12-01T20:00:00+00:00,Coventry,Ipswich,2026-11-22T03:21:37.433847+00:00,PENDING,0.5275,0.228,0.2445,H,1-1,2.01,1.33,Jack Rudoni,0.3997,,,,,,
 2026-12-02_Liverpool_vs_Sunderland,2026-12-02T19:30:00+00:00,Liverpool,Sunderland,2026-11-22T03:21:37.433847+00:00,PENDING,0.6169,0.2341,0.1489,H,1-0,1.85,0.8,Alexander Isak,0.4881,,,,,,
 2026-12-02_Hull City_vs_Nottingham Forest,2026-12-02T19:30:00+00:00,Hull City,Nottingham Forest,2026-11-22T03:21:37.433847+00:00,PENDING,0.4056,0.3214,0.273,H,1-0,1.13,0.88,Oliver McBurnie,0.2459,,,,,,
@@ -47,3 +47,5 @@ match_id,date,home_team,away_team,logged_at,status,pred_home_prob,pred_draw_prob
 2026-12-13_Brighton_vs_Everton,2026-12-13T14:00:00+00:00,Brighton,Everton,2026-11-29T17:36:44.846433+00:00,PENDING,0.5314,0.2653,0.2033,H,1-1,1.6,0.89,Thierno Barry,0.2703,,,,,,
 2026-12-13_Arsenal_vs_Bournemouth,2026-12-13T14:00:00+00:00,Arsenal,Bournemouth,2026-11-29T17:36:44.846433+00:00,PENDING,0.6478,0.2211,0.1312,H,2-0,1.94,0.76,Kai Havertz,0.3453,,,,,,
 2026-12-13_Coventry_vs_Aston Villa,2026-12-13T16:30:00+00:00,Coventry,Aston Villa,2026-11-29T17:36:44.846433+00:00,PENDING,0.2635,0.2428,0.4937,A,1-1,1.28,1.82,Nicolas Jackson,0.4238,,,,,,
+2026-12-13_Crystal Palace_vs_Manchester United,2026-12-13T19:00:00+00:00,Crystal Palace,Manchester United,2026-12-01T14:43:45.810089+00:00,PENDING,0.3604,0.2584,0.3812,A,1-1,1.46,1.51,Bruno Fernandes,0.3531,,,,,,
+2026-12-14_Hull City_vs_Tottenham,2026-12-14T20:00:00+00:00,Hull City,Tottenham,2026-12-01T14:43:45.810089+00:00,PENDING,0.4792,0.2795,0.2413,H,1-1,1.46,0.96,Oliver McBurnie,0.3892,,,,,,
