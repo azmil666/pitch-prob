@@ -15,7 +15,7 @@
     "id": 2502,
     "startDate": "2026-08-21",
     "endDate": "2027-05-30",
-    "currentMatchday": 13,
+    "currentMatchday": 14,
     "winner": null
   },
   "scorers": [
@@ -45,8 +45,8 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 12,
-      "goals": 10,
+      "playedMatches": 13,
+      "goals": 11,
       "assists": null,
       "penalties": null
     },
@@ -76,7 +76,7 @@
         "venue": "Anfield",
         "lastUpdated": "2022-02-10T19:30:22Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 7,
       "assists": null,
       "penalties": null
@@ -107,9 +107,9 @@
         "venue": "Goodison Park",
         "lastUpdated": "2022-02-10T19:47:42Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 6,
-      "assists": 1,
+      "assists": 2,
       "penalties": null
     },
     {
@@ -138,10 +138,41 @@
         "venue": "Vitality Stadium",
         "lastUpdated": "2024-08-29T08:54:34Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 6,
       "assists": 1,
       "penalties": null
+    },
+    {
+      "player": {
+        "id": 8076,
+        "name": "Harvey Barnes",
+        "firstName": "Harvey",
+        "lastName": "Barnes",
+        "dateOfBirth": "1997-12-09",
+        "nationality": "England",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-15T09:25:44Z"
+      },
+      "team": {
+        "id": 67,
+        "name": "Newcastle United FC",
+        "shortName": "Newcastle",
+        "tla": "NEW",
+        "crest": "https://crests.football-data.org/67.png",
+        "address": "Sports Direct Arena Newcastle upon Tyne NE1 4ST",
+        "website": "http://www.nufc.co.uk",
+        "founded": 1881,
+        "clubColors": "Black / White",
+        "venue": "St. James' Park",
+        "lastUpdated": "2022-09-28T18:51:07Z"
+      },
+      "playedMatches": 13,
+      "goals": 6,
+      "assists": 2,
+      "penalties": 1
     },
     {
       "player": {
@@ -169,7 +200,7 @@
         "venue": "Villa Park",
         "lastUpdated": "2022-04-03T16:22:14Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 6,
       "assists": 1,
       "penalties": null
@@ -200,10 +231,41 @@
         "venue": "Vitality Stadium",
         "lastUpdated": "2024-08-29T08:54:34Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 6,
       "assists": 5,
       "penalties": null
+    },
+    {
+      "player": {
+        "id": 4359,
+        "name": "Oliver McBurnie",
+        "firstName": "Oliver",
+        "lastName": "McBurnie",
+        "dateOfBirth": "1996-06-04",
+        "nationality": "Scotland",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-15T09:25:44Z"
+      },
+      "team": {
+        "id": 322,
+        "name": "Hull City AFC",
+        "shortName": "Hull City",
+        "tla": "HUL",
+        "crest": "https://crests.football-data.org/322.png",
+        "address": "Walton Street Hull HU3 6HU",
+        "website": "http://www.hullcitytigers.com",
+        "founded": 1904,
+        "clubColors": "Orange / Black",
+        "venue": "Kingston Communications Stadium",
+        "lastUpdated": "2022-02-22T14:19:00Z"
+      },
+      "playedMatches": 13,
+      "goals": 6,
+      "assists": 3,
+      "penalties": 2
     },
     {
       "player": {
@@ -262,7 +324,7 @@
         "venue": "Stamford Bridge",
         "lastUpdated": "2022-02-10T19:24:40Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 5,
       "assists": 2,
       "penalties": null
@@ -293,7 +355,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 5,
       "assists": 2,
       "penalties": null
@@ -324,40 +386,9 @@
         "venue": "Elland Road",
         "lastUpdated": "2022-02-10T19:27:14Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 5,
       "assists": 2,
-      "penalties": 1
-    },
-    {
-      "player": {
-        "id": 4359,
-        "name": "Oliver McBurnie",
-        "firstName": "Oliver",
-        "lastName": "McBurnie",
-        "dateOfBirth": "1996-06-04",
-        "nationality": "Scotland",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:44Z"
-      },
-      "team": {
-        "id": 322,
-        "name": "Hull City AFC",
-        "shortName": "Hull City",
-        "tla": "HUL",
-        "crest": "https://crests.football-data.org/322.png",
-        "address": "Walton Street Hull HU3 6HU",
-        "website": "http://www.hullcitytigers.com",
-        "founded": 1904,
-        "clubColors": "Orange / Black",
-        "venue": "Kingston Communications Stadium",
-        "lastUpdated": "2022-02-22T14:19:00Z"
-      },
-      "playedMatches": 12,
-      "goals": 5,
-      "assists": 3,
       "penalties": 1
     },
     {
@@ -386,7 +417,7 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 4,
       "assists": 1,
       "penalties": null
@@ -417,7 +448,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 4,
       "assists": 1,
       "penalties": null
@@ -448,7 +479,7 @@
         "venue": "The American Express Community Stadium",
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 4,
       "assists": 4,
       "penalties": 2
@@ -479,7 +510,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 4,
       "assists": null,
       "penalties": null
@@ -510,7 +541,7 @@
         "venue": "Old Trafford",
         "lastUpdated": "2022-02-10T19:27:46Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 4,
       "assists": 2,
       "penalties": 2
@@ -541,41 +572,10 @@
         "venue": "Old Trafford",
         "lastUpdated": "2022-02-10T19:27:46Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 4,
-      "assists": null,
+      "assists": 1,
       "penalties": null
-    },
-    {
-      "player": {
-        "id": 8076,
-        "name": "Harvey Barnes",
-        "firstName": "Harvey",
-        "lastName": "Barnes",
-        "dateOfBirth": "1997-12-09",
-        "nationality": "England",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:44Z"
-      },
-      "team": {
-        "id": 67,
-        "name": "Newcastle United FC",
-        "shortName": "Newcastle",
-        "tla": "NEW",
-        "crest": "https://crests.football-data.org/67.png",
-        "address": "Sports Direct Arena Newcastle upon Tyne NE1 4ST",
-        "website": "http://www.nufc.co.uk",
-        "founded": 1881,
-        "clubColors": "Black / White",
-        "venue": "St. James' Park",
-        "lastUpdated": "2022-09-28T18:51:07Z"
-      },
-      "playedMatches": 12,
-      "goals": 4,
-      "assists": 2,
-      "penalties": 1
     },
     {
       "player": {
@@ -603,10 +603,41 @@
         "venue": "Elland Road",
         "lastUpdated": "2022-02-10T19:27:14Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 4,
       "assists": null,
       "penalties": null
+    },
+    {
+      "player": {
+        "id": 138036,
+        "name": "Rodrigo Muniz",
+        "firstName": "",
+        "lastName": "Rodrigo Muniz",
+        "dateOfBirth": "2001-05-04",
+        "nationality": "Brazil",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-15T09:25:43Z"
+      },
+      "team": {
+        "id": 63,
+        "name": "Fulham FC",
+        "shortName": "Fulham",
+        "tla": "FUL",
+        "crest": "https://crests.football-data.org/63.png",
+        "address": "Craven Cottage, Stevenage Road London SW6 6HH",
+        "website": "http://www.fulhamfc.com",
+        "founded": 1879,
+        "clubColors": "White / Black",
+        "venue": "Craven Cottage",
+        "lastUpdated": "2024-07-29T17:16:11Z"
+      },
+      "playedMatches": 13,
+      "goals": 4,
+      "assists": null,
+      "penalties": 1
     },
     {
       "player": {
@@ -665,7 +696,7 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": 1,
       "penalties": null
@@ -696,7 +727,7 @@
         "venue": "Portman Road Stadium",
         "lastUpdated": "2022-10-28T10:50:05Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": 1,
       "penalties": null
@@ -727,7 +758,7 @@
         "venue": "Goodison Park",
         "lastUpdated": "2022-02-10T19:47:42Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": 1,
       "penalties": null
@@ -758,7 +789,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -789,7 +820,7 @@
         "venue": "The American Express Community Stadium",
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
-      "playedMatches": 7,
+      "playedMatches": 8,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -820,7 +851,7 @@
         "venue": "Anfield",
         "lastUpdated": "2022-02-10T19:30:22Z"
       },
-      "playedMatches": 10,
+      "playedMatches": 11,
       "goals": 3,
       "assists": 1,
       "penalties": 1
@@ -851,7 +882,7 @@
         "venue": "Stamford Bridge",
         "lastUpdated": "2022-02-10T19:24:40Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": 3,
       "penalties": 1
@@ -882,9 +913,9 @@
         "venue": "The City Ground",
         "lastUpdated": "2022-07-26T17:53:21Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 3,
-      "assists": 3,
+      "assists": 4,
       "penalties": 2
     },
     {
@@ -913,9 +944,9 @@
         "venue": "Anfield",
         "lastUpdated": "2022-02-10T19:30:22Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 3,
-      "assists": null,
+      "assists": 1,
       "penalties": null
     },
     {
@@ -944,7 +975,7 @@
         "venue": "Stamford Bridge",
         "lastUpdated": "2022-02-10T19:24:40Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": 2,
       "penalties": null
@@ -975,7 +1006,7 @@
         "venue": "Portman Road Stadium",
         "lastUpdated": "2022-10-28T10:50:05Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": 1,
       "penalties": null
@@ -1037,7 +1068,7 @@
         "venue": "Selhurst Park",
         "lastUpdated": "2022-02-10T19:22:36Z"
       },
-      "playedMatches": 10,
+      "playedMatches": 11,
       "goals": 3,
       "assists": 1,
       "penalties": null
@@ -1068,7 +1099,7 @@
         "venue": "The City Ground",
         "lastUpdated": "2022-07-26T17:53:21Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -1099,7 +1130,7 @@
         "venue": "Villa Park",
         "lastUpdated": "2022-04-03T16:22:14Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -1161,7 +1192,7 @@
         "venue": "Kingston Communications Stadium",
         "lastUpdated": "2022-02-22T14:19:00Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 3,
       "assists": 3,
       "penalties": null
@@ -1192,7 +1223,7 @@
         "venue": "The American Express Community Stadium",
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": 2,
       "penalties": null
@@ -1223,9 +1254,40 @@
         "venue": "The American Express Community Stadium",
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 3,
       "assists": 1,
+      "penalties": null
+    },
+    {
+      "player": {
+        "id": 102603,
+        "name": "Enzo Fern\u00e1ndez",
+        "firstName": "Enzo",
+        "lastName": "Fern\u00e1ndez",
+        "dateOfBirth": "2001-01-17",
+        "nationality": "Argentina",
+        "section": "Midfield",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-06-01T11:16:29Z"
+      },
+      "team": {
+        "id": 65,
+        "name": "Manchester City FC",
+        "shortName": "Man City",
+        "tla": "MCI",
+        "crest": "https://crests.football-data.org/65.png",
+        "address": "SportCity Manchester M11 3FF",
+        "website": "https://www.mancity.com",
+        "founded": 1880,
+        "clubColors": "Sky Blue / White",
+        "venue": "Etihad Stadium",
+        "lastUpdated": "2022-02-10T19:48:37Z"
+      },
+      "playedMatches": 12,
+      "goals": 3,
+      "assists": null,
       "penalties": null
     },
     {
@@ -1285,9 +1347,9 @@
         "venue": "Coventry Building Society Arena",
         "lastUpdated": "2026-09-30T17:18:48Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
-      "assists": 2,
+      "assists": 3,
       "penalties": 1
     },
     {
@@ -1323,34 +1385,34 @@
     },
     {
       "player": {
-        "id": 138036,
-        "name": "Rodrigo Muniz",
-        "firstName": "",
-        "lastName": "Rodrigo Muniz",
-        "dateOfBirth": "2001-05-04",
-        "nationality": "Brazil",
-        "section": "Offence",
+        "id": 19334,
+        "name": "Florian Wirtz",
+        "firstName": "Florian",
+        "lastName": "Wirtz",
+        "dateOfBirth": "2003-05-03",
+        "nationality": "Germany",
+        "section": "Midfield",
         "position": null,
         "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:43Z"
+        "lastUpdated": "2026-06-01T11:16:31Z"
       },
       "team": {
-        "id": 63,
-        "name": "Fulham FC",
-        "shortName": "Fulham",
-        "tla": "FUL",
-        "crest": "https://crests.football-data.org/63.png",
-        "address": "Craven Cottage, Stevenage Road London SW6 6HH",
-        "website": "http://www.fulhamfc.com",
-        "founded": 1879,
-        "clubColors": "White / Black",
-        "venue": "Craven Cottage",
-        "lastUpdated": "2024-07-29T17:16:11Z"
+        "id": 64,
+        "name": "Liverpool FC",
+        "shortName": "Liverpool",
+        "tla": "LIV",
+        "crest": "https://crests.football-data.org/64.png",
+        "address": "Anfield Road Liverpool L4 0TH",
+        "website": "http://www.liverpoolfc.tv",
+        "founded": 1892,
+        "clubColors": "Red / White",
+        "venue": "Anfield",
+        "lastUpdated": "2022-02-10T19:30:22Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
-      "assists": null,
-      "penalties": 1
+      "assists": 5,
+      "penalties": null
     },
     {
       "player": {
@@ -1378,7 +1440,7 @@
         "venue": "Stamford Bridge",
         "lastUpdated": "2022-02-10T19:24:40Z"
       },
-      "playedMatches": 4,
+      "playedMatches": 5,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -1409,7 +1471,7 @@
         "venue": "Portman Road Stadium",
         "lastUpdated": "2022-10-28T10:50:05Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 1,
       "penalties": 1
@@ -1440,7 +1502,7 @@
         "venue": "The American Express Community Stadium",
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 3,
       "penalties": null
@@ -1471,9 +1533,9 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 8,
+      "playedMatches": 9,
       "goals": 2,
-      "assists": null,
+      "assists": 1,
       "penalties": null
     },
     {
@@ -1502,7 +1564,7 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -1533,7 +1595,7 @@
         "venue": "Craven Cottage",
         "lastUpdated": "2024-07-29T17:16:11Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -1564,7 +1626,38 @@
         "venue": "The City Ground",
         "lastUpdated": "2022-07-26T17:53:21Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
+      "goals": 2,
+      "assists": null,
+      "penalties": null
+    },
+    {
+      "player": {
+        "id": 83599,
+        "name": "Wilson Isidor",
+        "firstName": "Wilson",
+        "lastName": "Isidor",
+        "dateOfBirth": "2000-08-27",
+        "nationality": "Haiti",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-06-05T10:38:38Z"
+      },
+      "team": {
+        "id": 71,
+        "name": "Sunderland AFC",
+        "shortName": "Sunderland",
+        "tla": "SUN",
+        "crest": "https://crests.football-data.org/71.png",
+        "address": "The Sunderland Stadium of Light Sunderland SR5 1SU",
+        "website": "http://www.safc.com",
+        "founded": 1879,
+        "clubColors": "Red / White",
+        "venue": "Stadium of Light",
+        "lastUpdated": "2022-02-19T09:12:07Z"
+      },
+      "playedMatches": 11,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -1657,7 +1750,7 @@
         "venue": "Selhurst Park",
         "lastUpdated": "2022-02-10T19:22:36Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -1688,7 +1781,7 @@
         "venue": "Portman Road Stadium",
         "lastUpdated": "2022-10-28T10:50:05Z"
       },
-      "playedMatches": 10,
+      "playedMatches": 11,
       "goals": 2,
       "assists": null,
       "penalties": 1
@@ -1719,7 +1812,7 @@
         "venue": "The City Ground",
         "lastUpdated": "2022-07-26T17:53:21Z"
       },
-      "playedMatches": 8,
+      "playedMatches": 9,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -1750,7 +1843,7 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -1812,9 +1905,9 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 8,
+      "playedMatches": 9,
       "goals": 2,
-      "assists": null,
+      "assists": 1,
       "penalties": null
     },
     {
@@ -1843,7 +1936,7 @@
         "venue": "Villa Park",
         "lastUpdated": "2022-04-03T16:22:14Z"
       },
-      "playedMatches": 9,
+      "playedMatches": 10,
       "goals": 2,
       "assists": 4,
       "penalties": null
@@ -1874,38 +1967,7 @@
         "venue": "Tottenham Hotspur Stadium",
         "lastUpdated": "2024-05-11T21:39:03Z"
       },
-      "playedMatches": 12,
-      "goals": 2,
-      "assists": null,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 102603,
-        "name": "Enzo Fern\u00e1ndez",
-        "firstName": "Enzo",
-        "lastName": "Fern\u00e1ndez",
-        "dateOfBirth": "2001-01-17",
-        "nationality": "Argentina",
-        "section": "Midfield",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-06-01T11:16:29Z"
-      },
-      "team": {
-        "id": 65,
-        "name": "Manchester City FC",
-        "shortName": "Man City",
-        "tla": "MCI",
-        "crest": "https://crests.football-data.org/65.png",
-        "address": "SportCity Manchester M11 3FF",
-        "website": "https://www.mancity.com",
-        "founded": 1880,
-        "clubColors": "Sky Blue / White",
-        "venue": "Etihad Stadium",
-        "lastUpdated": "2022-02-10T19:48:37Z"
-      },
-      "playedMatches": 11,
+      "playedMatches": 13,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -1936,7 +1998,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 7,
+      "playedMatches": 8,
       "goals": 2,
       "assists": 3,
       "penalties": null
@@ -1967,7 +2029,7 @@
         "venue": "Stamford Bridge",
         "lastUpdated": "2022-02-10T19:24:40Z"
       },
-      "playedMatches": 7,
+      "playedMatches": 8,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -1998,7 +2060,7 @@
         "venue": "Villa Park",
         "lastUpdated": "2022-04-03T16:22:14Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 4,
       "penalties": 1
@@ -2029,7 +2091,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -2060,7 +2122,7 @@
         "venue": "Tottenham Hotspur Stadium",
         "lastUpdated": "2024-05-11T21:39:03Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -2091,7 +2153,7 @@
         "venue": "Selhurst Park",
         "lastUpdated": "2022-02-10T19:22:36Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -2122,7 +2184,7 @@
         "venue": "The American Express Community Stadium",
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 2,
       "penalties": null
@@ -2153,7 +2215,7 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -2184,7 +2246,38 @@
         "venue": "Portman Road Stadium",
         "lastUpdated": "2022-10-28T10:50:05Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
+      "goals": 2,
+      "assists": 3,
+      "penalties": null
+    },
+    {
+      "player": {
+        "id": 177305,
+        "name": "Dango Ouattara",
+        "firstName": "Dango",
+        "lastName": "Ouattara",
+        "dateOfBirth": "2002-02-11",
+        "nationality": "Burkina Faso",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-15T09:25:43Z"
+      },
+      "team": {
+        "id": 402,
+        "name": "Brentford FC",
+        "shortName": "Brentford",
+        "tla": "BRE",
+        "crest": "https://crests.football-data.org/402.png",
+        "address": "Braemar Road Brentford TW8 0NT",
+        "website": "http://www.brentfordfc.co.uk",
+        "founded": 1889,
+        "clubColors": "Red / White / Black",
+        "venue": "Griffin Park",
+        "lastUpdated": "2022-04-03T16:24:00Z"
+      },
+      "playedMatches": 13,
       "goals": 2,
       "assists": 3,
       "penalties": null
@@ -2215,7 +2308,7 @@
         "venue": "Coventry Building Society Arena",
         "lastUpdated": "2026-09-30T17:18:48Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -2253,33 +2346,33 @@
     },
     {
       "player": {
-        "id": 19334,
-        "name": "Florian Wirtz",
-        "firstName": "Florian",
-        "lastName": "Wirtz",
-        "dateOfBirth": "2003-05-03",
-        "nationality": "Germany",
+        "id": 4032,
+        "name": "Eberechi Eze",
+        "firstName": "Eberechi",
+        "lastName": "Eze",
+        "dateOfBirth": "1998-06-29",
+        "nationality": "England",
         "section": "Midfield",
         "position": null,
         "shirtNumber": null,
-        "lastUpdated": "2026-06-01T11:16:31Z"
+        "lastUpdated": "2026-06-01T11:16:29Z"
       },
       "team": {
-        "id": 64,
-        "name": "Liverpool FC",
-        "shortName": "Liverpool",
-        "tla": "LIV",
-        "crest": "https://crests.football-data.org/64.png",
-        "address": "Anfield Road Liverpool L4 0TH",
-        "website": "http://www.liverpoolfc.tv",
-        "founded": 1892,
+        "id": 57,
+        "name": "Arsenal FC",
+        "shortName": "Arsenal",
+        "tla": "ARS",
+        "crest": "https://crests.football-data.org/57.png",
+        "address": "75 Drayton Park London N5 1BU",
+        "website": "http://www.arsenal.com",
+        "founded": 1886,
         "clubColors": "Red / White",
-        "venue": "Anfield",
-        "lastUpdated": "2022-02-10T19:30:22Z"
+        "venue": "Emirates Stadium",
+        "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
-      "assists": 5,
+      "assists": null,
       "penalties": null
     },
     {
@@ -2308,7 +2401,7 @@
         "venue": "Elland Road",
         "lastUpdated": "2022-02-10T19:27:14Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -2346,6 +2439,68 @@
     },
     {
       "player": {
+        "id": 138034,
+        "name": "Jo\u00e3o Gomes",
+        "firstName": "",
+        "lastName": "Jo\u00e3o Gomes",
+        "dateOfBirth": "2001-02-12",
+        "nationality": "Brazil",
+        "section": "Midfield",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-20T14:04:43Z"
+      },
+      "team": {
+        "id": 58,
+        "name": "Aston Villa FC",
+        "shortName": "Aston Villa",
+        "tla": "AVL",
+        "crest": "https://crests.football-data.org/58.png",
+        "address": "Villa Park Birmingham B6 6HE",
+        "website": "http://www.avfc.co.uk",
+        "founded": 1872,
+        "clubColors": "Claret / Sky Blue",
+        "venue": "Villa Park",
+        "lastUpdated": "2022-04-03T16:22:14Z"
+      },
+      "playedMatches": 10,
+      "goals": 2,
+      "assists": 1,
+      "penalties": null
+    },
+    {
+      "player": {
+        "id": 6389,
+        "name": "Brandon Thomas-Asante",
+        "firstName": "Brandon",
+        "lastName": "Thomas-Asante",
+        "dateOfBirth": "1998-12-29",
+        "nationality": "Ghana",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-06-03T11:27:01Z"
+      },
+      "team": {
+        "id": 1076,
+        "name": "Coventry City FC",
+        "shortName": "Coventry City",
+        "tla": "COV",
+        "crest": "https://crests.football-data.org/1076.png",
+        "address": " Judds Lane Coventry CV6 6GE",
+        "website": "http://www.ccfc.co.uk",
+        "founded": 1883,
+        "clubColors": "Sky Blue / White",
+        "venue": "Coventry Building Society Arena",
+        "lastUpdated": "2026-09-30T17:18:48Z"
+      },
+      "playedMatches": 13,
+      "goals": 2,
+      "assists": 2,
+      "penalties": null
+    },
+    {
+      "player": {
         "id": 6451,
         "name": "Semi Ajayi",
         "firstName": "Semi",
@@ -2370,7 +2525,7 @@
         "venue": "Kingston Communications Stadium",
         "lastUpdated": "2022-02-22T14:19:00Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2401,7 +2556,7 @@
         "venue": "Kingston Communications Stadium",
         "lastUpdated": "2022-02-22T14:19:00Z"
       },
-      "playedMatches": 9,
+      "playedMatches": 10,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2432,7 +2587,7 @@
         "venue": "Stadium of Light",
         "lastUpdated": "2022-02-19T09:12:07Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2463,7 +2618,7 @@
         "venue": "Elland Road",
         "lastUpdated": "2022-02-10T19:27:14Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2494,7 +2649,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2525,7 +2680,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2556,7 +2711,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": 4,
       "penalties": null
@@ -2618,7 +2773,7 @@
         "venue": "Craven Cottage",
         "lastUpdated": "2024-07-29T17:16:11Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2649,7 +2804,7 @@
         "venue": "Vitality Stadium",
         "lastUpdated": "2024-08-29T08:54:34Z"
       },
-      "playedMatches": 8,
+      "playedMatches": 9,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2742,40 +2897,9 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": 1,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 83599,
-        "name": "Wilson Isidor",
-        "firstName": "Wilson",
-        "lastName": "Isidor",
-        "dateOfBirth": "2000-08-27",
-        "nationality": "Haiti",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-06-05T10:38:38Z"
-      },
-      "team": {
-        "id": 71,
-        "name": "Sunderland AFC",
-        "shortName": "Sunderland",
-        "tla": "SUN",
-        "crest": "https://crests.football-data.org/71.png",
-        "address": "The Sunderland Stadium of Light Sunderland SR5 1SU",
-        "website": "http://www.safc.com",
-        "founded": 1879,
-        "clubColors": "Red / White",
-        "venue": "Stadium of Light",
-        "lastUpdated": "2022-02-19T09:12:07Z"
-      },
-      "playedMatches": 10,
-      "goals": 1,
-      "assists": null,
       "penalties": null
     },
     {
@@ -2804,7 +2928,7 @@
         "venue": "Stamford Bridge",
         "lastUpdated": "2022-02-10T19:24:40Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2835,7 +2959,7 @@
         "venue": "Portman Road Stadium",
         "lastUpdated": "2022-10-28T10:50:05Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2866,7 +2990,7 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 8,
+      "playedMatches": 9,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2897,7 +3021,7 @@
         "venue": "The American Express Community Stadium",
         "lastUpdated": "2024-07-29T17:18:23Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2928,7 +3052,7 @@
         "venue": "Craven Cottage",
         "lastUpdated": "2024-07-29T17:16:11Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2959,7 +3083,7 @@
         "venue": "Selhurst Park",
         "lastUpdated": "2022-02-10T19:22:36Z"
       },
-      "playedMatches": 8,
+      "playedMatches": 9,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -2990,131 +3114,7 @@
         "venue": "Goodison Park",
         "lastUpdated": "2022-02-10T19:47:42Z"
       },
-      "playedMatches": 12,
-      "goals": 1,
-      "assists": null,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 124244,
-        "name": "Benjamin \u0160e\u0161ko",
-        "firstName": "Benjamin",
-        "lastName": "\u0160e\u0161ko",
-        "dateOfBirth": "2003-05-31",
-        "nationality": "Slovenia",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:43Z"
-      },
-      "team": {
-        "id": 66,
-        "name": "Manchester United FC",
-        "shortName": "Man United",
-        "tla": "MUN",
-        "crest": "https://crests.football-data.org/66.png",
-        "address": "Sir Matt Busby Way Manchester M16 0RA",
-        "website": "http://www.manutd.com",
-        "founded": 1878,
-        "clubColors": "Red / White",
-        "venue": "Old Trafford",
-        "lastUpdated": "2022-02-10T19:27:46Z"
-      },
-      "playedMatches": 4,
-      "goals": 1,
-      "assists": null,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 7792,
-        "name": "Ainsley Maitland-Niles",
-        "firstName": "Ainsley",
-        "lastName": "Maitland-Niles",
-        "dateOfBirth": "1997-08-29",
-        "nationality": "England",
-        "section": "Defence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-27T19:57:39Z"
-      },
-      "team": {
-        "id": 62,
-        "name": "Everton FC",
-        "shortName": "Everton",
-        "tla": "EVE",
-        "crest": "https://crests.football-data.org/62.png",
-        "address": "Goodison Park Liverpool L4 4EL",
-        "website": "http://www.evertonfc.com",
-        "founded": 1878,
-        "clubColors": "Blue / White",
-        "venue": "Goodison Park",
-        "lastUpdated": "2022-02-10T19:47:42Z"
-      },
-      "playedMatches": 10,
-      "goals": 1,
-      "assists": 1,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 213425,
-        "name": "Anan Khalaili",
-        "firstName": "Anan",
-        "lastName": "Khalaili",
-        "dateOfBirth": "2004-09-03",
-        "nationality": "Israel",
-        "section": "Defence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-10-12T12:45:27Z"
-      },
-      "team": {
-        "id": 354,
-        "name": "Crystal Palace FC",
-        "shortName": "Crystal Palace",
-        "tla": "CRY",
-        "crest": "https://crests.football-data.org/354.png",
-        "address": "Whitehorse Lane London SE25 6PU",
-        "website": "http://www.cpfc.co.uk",
-        "founded": 1905,
-        "clubColors": "Red / Blue",
-        "venue": "Selhurst Park",
-        "lastUpdated": "2022-02-10T19:22:36Z"
-      },
-      "playedMatches": 12,
-      "goals": 1,
-      "assists": null,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 8259,
-        "name": "Lewis Dunk",
-        "firstName": "Lewis",
-        "lastName": "Dunk",
-        "dateOfBirth": "1991-11-21",
-        "nationality": "England",
-        "section": "Defence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:43Z"
-      },
-      "team": {
-        "id": 397,
-        "name": "Brighton & Hove Albion FC",
-        "shortName": "Brighton Hove",
-        "tla": "BHA",
-        "crest": "https://crests.football-data.org/397.png",
-        "address": "44 North Road Brighton & Hove BN1 1YR",
-        "website": "http://www.seagulls.co.uk",
-        "founded": 1898,
-        "clubColors": "Blue / White",
-        "venue": "The American Express Community Stadium",
-        "lastUpdated": "2024-07-29T17:18:23Z"
-      },
-      "playedMatches": 10,
+      "playedMatches": 13,
       "goals": 1,
       "assists": null,
       "penalties": null
