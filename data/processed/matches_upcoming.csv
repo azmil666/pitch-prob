@@ -1,10 +1,6 @@
 source,apifb_fixture_id,season,date,matchday,status,home_team,away_team,home_goals,away_goals,result
-football_data,,2026,2026-12-05 12:30:00+00:00,Regular Season - 14,TIMED,Chelsea,Liverpool,,,
-football_data,,2026,2026-12-05 15:00:00+00:00,Regular Season - 14,TIMED,Manchester United,Coventry,,,
-football_data,,2026,2026-12-05 15:00:00+00:00,Regular Season - 14,TIMED,Leeds,Ipswich,,,
-football_data,,2026,2026-12-05 15:00:00+00:00,Regular Season - 14,TIMED,Bournemouth,Hull City,,,
-football_data,,2026,2026-12-05 15:00:00+00:00,Regular Season - 14,TIMED,Aston Villa,Crystal Palace,,,
-football_data,,2026,2026-12-05 17:30:00+00:00,Regular Season - 14,TIMED,Nottingham Forest,Brighton,,,
+football_data,,2026,2026-12-05 16:35:00+00:00,Regular Season - 14,IN_PLAY,Manchester United,Coventry,3.0,0.0,
+football_data,,2026,2026-12-05 17:30:00+00:00,Regular Season - 14,IN_PLAY,Nottingham Forest,Brighton,0.0,0.0,
 football_data,,2026,2026-12-05 20:00:00+00:00,Regular Season - 14,TIMED,Brentford,Manchester City,,,
 football_data,,2026,2026-12-06 14:00:00+00:00,Regular Season - 14,TIMED,Newcastle,Sunderland,,,
 football_data,,2026,2026-12-06 14:00:00+00:00,Regular Season - 14,TIMED,Everton,Fulham,,,
