@@ -198,7 +198,7 @@ python -m src.data.fetch_match_details
 python -m src.data.build_player_stats
 ```
 
-This is a one-off, rate-limited backfill (a few hundred calls). Until it has run, the scorer model falls back to the top-100 goalscorer feed only, with a warning.
+This is a one-off, rate-limited backfill (a few hundred calls). Note: on the free tier the match-detail payloads contain no lineups, bench or goal events (verified across all 514 cached payloads - those fields are a paid-plan feature), so this step currently caches score summaries only and the scorer model falls back to the top-100 goalscorer feed with a warning. The minutes-based parser and validation harness are implemented and unit-tested; they activate automatically if a lineup-capable source is wired in.
 
 ### 4. Dashboard
 
@@ -245,7 +245,7 @@ Baselines on the same matches: home-rate prior 1.0837 log loss / 0.6558 Brier; r
 These are tracked explicitly rather than hidden:
 
 * **"xG" means model-implied expected goals.** The Poisson rate $\lambda$ is derived from observed goals and team strength, not shot data.
-* **Match-detail stats are not yet ingested.** The scorer model falls back to the top-100 goalscorer feed only (with a warning) until the rate-limited backfill (`python -m src.data.fetch_match_details`) has run.
+* **Match-detail stats cannot be ingested on the free API tier.** The backfill ran for all 514 finished matches with zero failures, but football-data.org free-tier payloads include no lineups, substitutions or goal events. The scorer model therefore falls back to the top-100 goalscorer feed only (with an explicit warning); its minutes-based rates, parser and scorer validation harness are implemented and unit-tested synthetically, and activate as soon as a lineup-capable source (paid tier or another provider) is connected. Scorer hit grading is likewise inactive until then.
 * **Position priors are hand-set** for the fallback path; the pseudo-count smoothing weight $M_0 = 6.0$ is fixed.
 * **Validation protocol is two-stage.** Hyperparameters are chosen on 2022-24 walk-forward windows; the 2025-26 window is never used to tune.
 * **Club rating uncertainty ignores tau coupling** (an approximation).
