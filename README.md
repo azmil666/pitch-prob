@@ -132,15 +132,17 @@ $$P(\text{Over 2.5 Goals}) = \sum_{x + y > 2} M_{x,y}, \quad P(\text{BTTS}) = \s
 
 Model performance is evaluated using an expanding walk-forward backtest. Matches are partitioned into 7-day matchweek bins across the 2025 and 2026 seasons. For each matchweek, parameters are estimated exclusively on matches completed prior to that week's earliest kickoff date ($t < t_{\text{cutoff}}$) with a 380-match minimum training burn-in.
 
-#### Out-of-Sample Results (480 Matches Tested, 2025–2026 Seasons)
+#### Walk-Forward Validation (480 Matches Tested, 2025–2026 Seasons)
 
-| Decay Rate $\xi$ | Observation Half-Life | Out-of-Sample Accuracy | Multi-Class Log Loss | Multi-Class Brier Score | Goals MAE |
+> **Note:** these are *validation* results, not a clean out-of-sample test — the same walk-forward window was used to select $\xi$. The differences between rows are small and are not yet reported with confidence intervals or against a baseline. Phase 4 of the improvement roadmap adds a proper tune/test split, naive/Elo/market baselines, and bootstrap CIs.
+
+| Decay Rate $\xi$ | Observation Half-Life | Walk-Forward Accuracy | Multi-Class Log Loss | Multi-Class Brier Score | Goals MAE |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | $\xi = 0.0005$ | ~1,386 days (~3.6 seasons) | 47.3% | 1.0426 | 0.6191 | 0.909 |
 | **$\xi = 0.0018$ (Selected)** | **~385 days (~1.0 season)** | **48.8%** | **1.0410** | **0.6170** | **0.908** |
 | $\xi = 0.0035$ | ~198 days (~0.5 season) | 46.7% | 1.0447 | 0.6188 | 0.912 |
 
-$\xi = 0.0018$ achieves the lowest Log Loss and Brier Score, indicating optimal probability calibration for 1X2 market distribution.
+For context, always predicting a home win scores **42.8%** on the same 2025–2026 matches. The model is better, but the gap is modest and deserves baseline comparison and uncertainty reporting before being read as evidence of a strong edge.
 
 ---
 
@@ -148,27 +150,30 @@ $\xi = 0.0018$ achieves the lowest Log Loss and Brier Score, indicating optimal 
 
 ```
 pitch-prob/
-├── requirements.txt                   # Production Python package dependencies
-├── .env                               # Local API credentials (git-ignored)
-├── .gitignore                         # Build, venv, and data artifact exclusions
+├── requirements.txt                   # Pinned production Python dependencies
+├── pyproject.toml                     # Project metadata, lint, test and type-check config
+├── Makefile                           # install / data / train / backtest / app / test / lint
+├── .env.example                       # Template for API credentials
+├── .github/workflows/ci.yml           # Lint + test CI
 ├── app/
 │   ├── main.py                        # Streamlit dashboard (Forecast, Rankings, Track Record)
 │   ├── components/                    # UI component modular extensions (placeholder)
 │   └── pages/                         # Multi-page dashboard extensions (placeholder)
 ├── data/
-│   ├── raw/                           # Raw API JSON responses (git-ignored)
+│   ├── raw/                           # Cached API JSON responses (tracked snapshot)
 │   │   ├── pl_fixtures_apifb_*.json   # API-Football fixture tables (2022–2024)
 │   │   ├── pl_matches_fd_*.json       # Football-Data.org match tables (2025–2026)
 │   │   ├── pl_teams_squads_2026.json  # 2026/27 club rosters and crest URLs
 │   │   └── pl_scorers_2026.json       # 2026/27 season top goalscorer stats
-│   ├── processed/                     # Harmonized CSV data files (git-ignored)
-│   │   ├── matches_finished.csv       # 1,620 completed matches with outcomes (2022–2026)
-│   │   ├── matches_upcoming.csv       # 280 scheduled fixtures for the current season
-│   │   ├── players_2026.csv           # 546 active players with position priors and goal rates
+│   ├── processed/                     # Generated CSVs (git-ignored; rebuild with `make data`/`make train`)
+│   │   ├── matches_finished.csv       # Completed matches with outcomes (2022–2026)
+│   │   ├── matches_upcoming.csv       # Scheduled fixtures for the current season
+│   │   ├── players_2026.csv           # Active players with position priors and goal rates
 │   │   └── prediction_log.csv         # Locked pre-match forecasts and graded results
 │   └── features/                      # Intermediate feature stores (placeholder)
 ├── saved_models/
-│   └── dixon_coles.joblib             # Serialized Dixon-Coles parameters (attack, defense, rho)
+│   └── dixon_coles.joblib             # Generated model state (git-ignored)
+├── tests/                             # Characterization/unit tests
 └── src/
     ├── data/
     │   ├── fetch_data.py              # Ingests historical and current match JSON from APIs
@@ -191,20 +196,32 @@ pitch-prob/
 
 ### 1. Environment Configuration
 
-Clone the repository and create an isolated virtual environment:
+Clone the repository and install into an isolated virtual environment:
 
 ```bash
 git clone https://github.com/azmil666/pitch-prob.git
 cd pitch-prob
 
+make install          # creates venv/ and installs pinned + dev dependencies
+source venv/bin/activate
+```
+
+Equivalent manual install:
+
+```bash
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+pip install -e ".[dev]"
 ```
 
 ### 2. API Keys
 
-Create a `.env` file in the root directory with tokens for both data providers:
+Copy the template and fill in tokens for both data providers:
+
+```bash
+cp .env.example .env
+```
 
 ```env
 FOOTBALL_DATA_ORG_KEY="your_football_data_org_api_token"
@@ -248,4 +265,20 @@ This single command executes a five-stage operational workflow:
    * Identifies upcoming fixtures within the next 14 days and locks their pre-match forecasts into `prediction_log.csv` before kickoff.
 
 The refresh operation can also be triggered directly from the Streamlit UI via the sidebar **Refresh Matchweek Data** control.
+
+---
+
+## Known Limitations (current state)
+
+These are tracked explicitly rather than hidden:
+
+* **Goalscorer coverage is thin.** Player stats currently come from the top-100 scorers endpoint, so most squad players fall back to positional priors. A match-detail ingestion step (starting XIs, minutes, goal events) is planned.
+* **"xG" means model-implied expected goals**, not shot-based xG. The Poisson rate $\lambda$ is derived from observed goals and team strength, not shot data.
+* **Position priors are hand-set**, not estimated from data. The empirical-Bayes smoothing weight is a fixed pseudo-count.
+* **Validation is not yet a clean holdout.** $\xi$ was selected on the same 2025–2026 window used for reporting; results lack confidence intervals and baseline comparisons.
+* **Promoted teams are assumed league-average** when they have no top-flight history in the training window.
+* **Track record is small** and only covers matches locked by the refresh job; scorer predictions are logged but not yet graded.
+* **Generated artifacts are git-ignored.** Run `make data && make train` to rebuild `data/processed/` and `saved_models/` from the tracked raw snapshot.
+
+See the curated improvement roadmap in the project plan for the phased fixes.
 
