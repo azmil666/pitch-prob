@@ -29,6 +29,7 @@ from app.views import rankings as rankings_view  # noqa: E402
 from app.views import track_record as track_view  # noqa: E402
 from src.config import PREDICTION_LOG_PATH  # noqa: E402
 from src.data.refresh import refresh_matchweek_data  # noqa: E402
+from src.predictions.lineup import validate_lineup  # noqa: E402
 
 st.set_page_config(
     page_title="Pitch-Prob | Premier League Analytics & Predictions",
@@ -100,22 +101,33 @@ home_starters = st.sidebar.multiselect(
     f"{home_team} Confirmed XI (Boosts Expected Minutes)",
     options=home_squad,
 )
+home_bench = st.sidebar.multiselect(
+    f"{home_team} Bench (Substitutes, ~20 min expected)",
+    options=home_squad,
+)
 home_out = st.sidebar.multiselect(
     f"{home_team} Injured / Suspended (Excluded)",
-    options=[player for player in home_squad if player not in home_starters],
+    options=home_squad,
 )
 away_starters = st.sidebar.multiselect(
     f"{away_team} Confirmed XI (Boosts Expected Minutes)",
     options=away_squad,
 )
+away_bench = st.sidebar.multiselect(
+    f"{away_team} Bench (Substitutes, ~20 min expected)",
+    options=away_squad,
+)
 away_out = st.sidebar.multiselect(
     f"{away_team} Injured / Suspended (Excluded)",
-    options=[player for player in away_squad if player not in away_starters],
+    options=away_squad,
 )
 
-for team, starters in ((home_team, home_starters), (away_team, away_starters)):
-    if len(starters) > 11:
-        st.sidebar.warning(f"{team} has {len(starters)} starters selected (expected 11).")
+for starters, bench, ruled_out in (
+    (home_starters, home_bench, home_out),
+    (away_starters, away_bench, away_out),
+):
+    for message in validate_lineup(starters, bench, ruled_out):
+        st.sidebar.warning(message)
 
 st.sidebar.markdown("---")
 if st.sidebar.button("Refresh Matchweek Data", icon=":material/refresh:", use_container_width=True):
@@ -145,6 +157,8 @@ with tab_forecast:
         away_starters=away_starters,
         home_out=home_out,
         away_out=away_out,
+        home_bench=home_bench,
+        away_bench=away_bench,
         team_crests=team_crests,
     )
 

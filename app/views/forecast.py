@@ -8,17 +8,14 @@ import plotly.graph_objects as go
 import streamlit as st
 
 
-def _team_header(team: str, crest: str, align: str = "left") -> None:
-    columns = st.columns([1, 3]) if align == "left" else st.columns([3, 1])
-    image_col, name_col = (columns[0], columns[1]) if align == "left" else (columns[1], columns[0])
+def _team_header(team: str, crest: str) -> None:
+    """Render a club header using native widgets only (no raw HTML)."""
+    image_col, name_col = st.columns([1, 3])
     with image_col:
         if crest:
             st.image(crest, width=44)
     with name_col:
-        st.markdown(
-            f"<div style='text-align: {align}; font-size: 1.6rem; font-weight: 700;'>{team}</div>",
-            unsafe_allow_html=True,
-        )
+        st.subheader(team)
 
 
 def render(
@@ -29,6 +26,8 @@ def render(
     away_starters: list[str],
     home_out: list[str],
     away_out: list[str],
+    home_bench: list[str],
+    away_bench: list[str],
     team_crests: dict[str, str],
 ) -> None:
     forecast = predictor.predict_fixture(
@@ -38,6 +37,8 @@ def render(
         away_starters=away_starters,
         home_out=home_out,
         away_out=away_out,
+        home_bench=home_bench,
+        away_bench=away_bench,
         top_scorers_n=10,
     )
 
@@ -49,14 +50,11 @@ def render(
 
     left, middle, right = st.columns([1, 1, 1])
     with left:
-        _team_header(home_team, team_crests.get(home_team, ""), align="left")
+        _team_header(home_team, team_crests.get(home_team, ""))
     with middle:
-        st.markdown(
-            "<div style='text-align: center; color: #888; font-size: 1.1rem; padding-top: 0.7rem;'>vs</div>",
-            unsafe_allow_html=True,
-        )
+        st.markdown("**vs**")
     with right:
-        _team_header(away_team, team_crests.get(away_team, ""), align="right")
+        _team_header(away_team, team_crests.get(away_team, ""))
     st.caption(
         "Premier League 2026/27 • regularized Dixon-Coles scoreline engine "
         "+ minutes-based scorer allocation"
@@ -149,6 +147,7 @@ def render(
     scorers_display["Start Likelihood"] = (
         (scorers_display["start_prob"] * 100).round(0).astype(int).astype(str) + "%"
     )
+    scorers_display["Expected Minutes"] = scorers_display["expected_minutes"].round(0).astype(int)
     scorers_display["Expected Goals"] = scorers_display["expected_goals"].round(2)
 
     sc_col1, sc_col2 = st.columns([1.2, 1])
@@ -180,6 +179,7 @@ def render(
                     "position",
                     "goals",
                     "Start Likelihood",
+                    "Expected Minutes",
                     "Expected Goals",
                     "Prob (%)",
                 ]
