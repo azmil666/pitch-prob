@@ -99,15 +99,22 @@ st.sidebar.caption("Update when team news drops 30 mins before kickoff.")
 
 home_squad = sorted(players_df[players_df["team"] == home_team]["player_name"].tolist())
 away_squad = sorted(players_df[players_df["team"] == away_team]["player_name"].tolist())
-all_match_players = home_squad + away_squad
 
-confirmed_starters = st.sidebar.multiselect(
-    "Confirmed Starting XI (Boosts Expected Minutes)",
-    options=all_match_players,
+home_starters = st.sidebar.multiselect(
+    f"{home_team} Confirmed XI (Boosts Expected Minutes)",
+    options=home_squad,
 )
-ruled_out = st.sidebar.multiselect(
-    "Injured / Suspended (Excluded)",
-    options=[p for p in all_match_players if p not in confirmed_starters],
+home_out = st.sidebar.multiselect(
+    f"{home_team} Injured / Suspended (Excluded)",
+    options=[p for p in home_squad if p not in home_starters],
+)
+away_starters = st.sidebar.multiselect(
+    f"{away_team} Confirmed XI (Boosts Expected Minutes)",
+    options=away_squad,
+)
+away_out = st.sidebar.multiselect(
+    f"{away_team} Injured / Suspended (Excluded)",
+    options=[p for p in away_squad if p not in away_starters],
 )
 
 st.sidebar.markdown("---")
@@ -135,8 +142,10 @@ with tab_forecast:
     forecast = predictor.predict_fixture(
         home_team=home_team,
         away_team=away_team,
-        confirmed_starters=confirmed_starters,
-        ruled_out=ruled_out,
+        home_starters=home_starters,
+        away_starters=away_starters,
+        home_out=home_out,
+        away_out=away_out,
         top_scorers_n=10,
     )
 

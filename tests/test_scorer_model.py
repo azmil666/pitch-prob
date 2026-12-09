@@ -48,7 +48,7 @@ def test_confirmed_starters_boost_listed_player():
     model = _model()
     base = model.predict_match_scorers("Home", "Away", xg_home=1.5, xg_away=1.0, top_n=10)
     boosted = model.predict_match_scorers(
-        "Home", "Away", xg_home=1.5, xg_away=1.0, confirmed_starters=["Striker"], top_n=10
+        "Home", "Away", xg_home=1.5, xg_away=1.0, home_starters=["Striker"], top_n=10
     )
 
     base_prob = base.loc[base["player_name"] == "Striker", "anytime_scorer_prob"].iloc[0]
@@ -56,9 +56,23 @@ def test_confirmed_starters_boost_listed_player():
     assert boosted_prob > base_prob
 
 
+def test_home_lineup_does_not_change_away_probabilities():
+    model = _model()
+    base = model.predict_match_scorers("Home", "Away", xg_home=1.5, xg_away=1.0, top_n=10)
+    with_home_xi = model.predict_match_scorers(
+        "Home", "Away", xg_home=1.5, xg_away=1.0, home_starters=["Striker"], top_n=10
+    )
+
+    base_away = base.loc[base["player_name"] == "Away Striker", "anytime_scorer_prob"].iloc[0]
+    treated_away = with_home_xi.loc[
+        with_home_xi["player_name"] == "Away Striker", "anytime_scorer_prob"
+    ].iloc[0]
+    assert treated_away == pytest.approx(base_away)
+
+
 def test_ruled_out_players_are_removed():
     model = _model()
     result = model.predict_match_scorers(
-        "Home", "Away", xg_home=1.5, xg_away=1.0, ruled_out=["Striker"], top_n=10
+        "Home", "Away", xg_home=1.5, xg_away=1.0, home_out=["Striker"], top_n=10
     )
     assert "Striker" not in set(result["player_name"])

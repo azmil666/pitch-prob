@@ -121,29 +121,40 @@ class GoalScorerModel:
         away_team: str,
         xg_home: float,
         xg_away: float,
-        confirmed_starters: list[str] | None = None,
-        ruled_out: list[str] | None = None,
+        home_starters: list[str] | None = None,
+        away_starters: list[str] | None = None,
+        home_out: list[str] | None = None,
+        away_out: list[str] | None = None,
         top_n: int = 8,
     ) -> pd.DataFrame:
+        """Allocate each team's xG across its own squad.
+
+        Lineup information is scoped per team so confirming one team's XI never
+        alters the other team's probabilities.
+        """
         if self.players_df.empty:
             self.build_player_table()
 
-        confirmed_starters = set(confirmed_starters or [])
-        ruled_out = set(ruled_out or [])
+        team_inputs = [
+            (home_team, xg_home, home_starters, home_out),
+            (away_team, xg_away, away_starters, away_out),
+        ]
 
         results = []
-        for team, team_xg in [(home_team, xg_home), (away_team, xg_away)]:
+        for team, team_xg, starters, ruled_out in team_inputs:
             squad = self.players_df[self.players_df["team"] == team].copy()
             if squad.empty:
                 continue
 
-            # Exclude injured/suspended players
-            squad = squad[~squad["player_name"].isin(ruled_out)]
+            # Exclude injured/suspended players for this team only
+            injured = set(ruled_out or [])
+            squad = squad[~squad["player_name"].isin(injured)]
 
-            # Apply lineup overrides if confirmed XI is known
-            if confirmed_starters:
+            # Apply lineup overrides only when this team's XI is known
+            confirmed = set(starters or [])
+            if confirmed:
                 squad["adj_start_prob"] = np.where(
-                    squad["player_name"].isin(confirmed_starters),
+                    squad["player_name"].isin(confirmed),
                     0.95,
                     squad["start_prob"] * 0.25,
                 )
