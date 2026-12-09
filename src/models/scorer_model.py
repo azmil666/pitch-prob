@@ -439,21 +439,21 @@ class GoalScorerModel:
     ) -> pd.DataFrame:
         if ruled_out:
             squad = squad[~squad["player_name"].isin(set(ruled_out))]
-        starters = set(starters or [])
-        bench = set(bench or [])
+        starter_set = set(starters or [])
+        bench_set = set(bench or [])
 
-        if starters:
+        if starter_set:
             squad["start_prob"] = np.where(
-                squad["player_name"].isin(starters), 0.99, squad["start_prob"].clip(upper=0.1)
+                squad["player_name"].isin(starter_set), 0.99, squad["start_prob"].clip(upper=0.1)
             )
             squad["expected_minutes"] = np.where(
-                squad["player_name"].isin(starters),
+                squad["player_name"].isin(starter_set),
                 STARTER_MINUTES,
                 squad["expected_minutes"].clip(upper=15.0),
             )
-        if bench:
+        if bench_set:
             squad["expected_minutes"] = np.where(
-                squad["player_name"].isin(bench),
+                squad["player_name"].isin(bench_set),
                 BENCH_MINUTES,
                 squad["expected_minutes"],
             )

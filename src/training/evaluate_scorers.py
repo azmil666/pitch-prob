@@ -228,7 +228,7 @@ def evaluate_scorers(
     if base_model.players_df.empty:
         return {"error": "training slice produced an empty player table"}
 
-    results = {"matches_tested": int(len(test_matches))}
+    results: dict = {"matches_tested": int(len(test_matches))}
     for name, mode in (("per_90_eb", None), ("prior_only", "prior_only"), ("per_appearance", "per_appearance")):
         if mode is None:
             model = base_model

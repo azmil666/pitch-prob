@@ -53,8 +53,8 @@ class DixonColesModel:
         self.xi = xi
         self.reg_strength = reg_strength
         self.max_goals = max_goals
-        self.params_ = {}
-        self.teams_ = []
+        self.params_: dict = {}
+        self.teams_: list[str] = []
         self.promoted_prior_ = dict(self.DEFAULT_PROMOTED_PRIOR)
         self.diagnostics_: dict = {}
         self.provenance_: dict = {}

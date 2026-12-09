@@ -129,7 +129,7 @@ def log_upcoming_matchweek(days_ahead: int = 8):
         pred = predictor.predict_fixture(row["home_team"], row["away_team"], top_scorers_n=1)
         probs = pred["probs"]
         outcome_map = {"H": probs["home_win"], "D": probs["draw"], "A": probs["away_win"]}
-        best_outcome = max(outcome_map, key=outcome_map.get)
+        best_outcome = max(outcome_map, key=lambda outcome: outcome_map[outcome])
         top_score = pred["top_scorelines"][0]["score"]
         top_scorer = pred["top_scorers"].iloc[0]
 
