@@ -39,6 +39,8 @@ class PitchProbPredictor:
         away_starters: list[str] | None = None,
         home_out: list[str] | None = None,
         away_out: list[str] | None = None,
+        home_bench: list[str] | None = None,
+        away_bench: list[str] | None = None,
         top_scorers_n: int = 8,
     ) -> dict:
         match_pred = self.score_model.predict_match(home_team, away_team)
@@ -51,6 +53,8 @@ class PitchProbPredictor:
             away_starters=away_starters,
             home_out=home_out,
             away_out=away_out,
+            home_bench=home_bench,
+            away_bench=away_bench,
             top_n=top_scorers_n,
         )
         match_pred["top_scorers"] = scorers_df
