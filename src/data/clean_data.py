@@ -40,6 +40,9 @@ def parse_api_football(seasons=(2022, 2023, 2024)) -> pd.DataFrame:
                 "away_team": normalize_team(teams["away"]["name"]),
                 "home_goals": goals["home"],
                 "away_goals": goals["away"],
+                "odds_home": pd.NA,
+                "odds_draw": pd.NA,
+                "odds_away": pd.NA,
             })
     return pd.DataFrame(rows)
 
@@ -56,6 +59,7 @@ def parse_football_data(seasons=(2025, 2026)) -> pd.DataFrame:
 
         for m in data.get("matches", []):
             ft = m["score"]["fullTime"]
+            odds = m.get("odds") or {}
             rows.append({
                 "source": "football_data",
                 "source_match_id": m["id"],
@@ -67,6 +71,9 @@ def parse_football_data(seasons=(2025, 2026)) -> pd.DataFrame:
                 "away_team": normalize_team(m["awayTeam"]["name"]),
                 "home_goals": ft["home"],
                 "away_goals": ft["away"],
+                "odds_home": odds.get("homeWin"),
+                "odds_draw": odds.get("draw"),
+                "odds_away": odds.get("awayWin"),
             })
     return pd.DataFrame(rows)
 

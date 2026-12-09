@@ -17,3 +17,4 @@ htmlcov/
 # project can be rebuilt without live API access.
 data/processed/
 saved_models/
+reports/
