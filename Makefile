@@ -2,10 +2,10 @@ PYTHON ?= python3
 VENV ?= venv
 BIN := $(VENV)/bin
 
-.PHONY: help install data train backtest app test lint format clean
+.PHONY: help install data train backtest app test lint format clean docker compose
 
 help:
-	@echo "Targets: install data train backtest app test lint format clean"
+	@echo "Targets: install data train backtest app test lint format clean docker compose"
 
 install:
 	$(PYTHON) -m venv $(VENV)
@@ -42,3 +42,9 @@ format:
 
 clean:
 	rm -rf .pytest_cache .ruff_cache .mypy_cache .coverage htmlcov
+
+docker:
+	docker build -t pitch-prob .
+
+compose:
+	docker compose up -d

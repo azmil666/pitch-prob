@@ -18,3 +18,6 @@ htmlcov/
 data/processed/
 saved_models/
 reports/
+
+# Match-detail cache (fetched on demand; rate-limited)
+data/raw/match_details/
