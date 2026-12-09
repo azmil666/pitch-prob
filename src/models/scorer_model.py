@@ -92,11 +92,11 @@ class GoalScorerModel:
                     eff_matches = matches_played_team * start_prob
 
                 prior_rate = POSITION_PRIOR_G90.get(pos, 0.14)
-                # Slight boost for proven penalty takers
-                pen_bonus = 0.08 if penalties > 0 else 0.0
-                smoothed_rate = ((goals + self.prior_matches * prior_rate) / (
+                # Penalty goals are already included in `goals`; do not add a
+                # second flat bonus for being a penalty taker.
+                smoothed_rate = (goals + self.prior_matches * prior_rate) / (
                     eff_matches + self.prior_matches
-                )) + pen_bonus
+                )
 
                 rows.append({
                     "player_id": pid,
@@ -104,6 +104,7 @@ class GoalScorerModel:
                     "team": team_name,
                     "position": pos,
                     "goals": goals,
+                    "open_play_goals": max(goals - penalties, 0),
                     "assists": assists,
                     "penalties": penalties,
                     "appearances": appearances,
