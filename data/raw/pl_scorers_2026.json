@@ -15,7 +15,7 @@
     "id": 2502,
     "startDate": "2026-08-21",
     "endDate": "2027-05-30",
-    "currentMatchday": 14,
+    "currentMatchday": 15,
     "winner": null
   },
   "scorers": [
@@ -45,9 +45,40 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 13,
-      "goals": 11,
+      "playedMatches": 14,
+      "goals": 12,
       "assists": null,
+      "penalties": 1
+    },
+    {
+      "player": {
+        "id": 171995,
+        "name": "Thierno Barry",
+        "firstName": "Thierno",
+        "lastName": "Barry",
+        "dateOfBirth": "2000-01-12",
+        "nationality": "France",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-15T09:25:44Z"
+      },
+      "team": {
+        "id": 62,
+        "name": "Everton FC",
+        "shortName": "Everton",
+        "tla": "EVE",
+        "crest": "https://crests.football-data.org/62.png",
+        "address": "Goodison Park Liverpool L4 4EL",
+        "website": "http://www.evertonfc.com",
+        "founded": 1878,
+        "clubColors": "Blue / White",
+        "venue": "Goodison Park",
+        "lastUpdated": "2022-02-10T19:47:42Z"
+      },
+      "playedMatches": 14,
+      "goals": 7,
+      "assists": 2,
       "penalties": null
     },
     {
@@ -114,37 +145,6 @@
     },
     {
       "player": {
-        "id": 171995,
-        "name": "Thierno Barry",
-        "firstName": "Thierno",
-        "lastName": "Barry",
-        "dateOfBirth": "2000-01-12",
-        "nationality": "France",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:44Z"
-      },
-      "team": {
-        "id": 62,
-        "name": "Everton FC",
-        "shortName": "Everton",
-        "tla": "EVE",
-        "crest": "https://crests.football-data.org/62.png",
-        "address": "Goodison Park Liverpool L4 4EL",
-        "website": "http://www.evertonfc.com",
-        "founded": 1878,
-        "clubColors": "Blue / White",
-        "venue": "Goodison Park",
-        "lastUpdated": "2022-02-10T19:47:42Z"
-      },
-      "playedMatches": 13,
-      "goals": 6,
-      "assists": 2,
-      "penalties": null
-    },
-    {
-      "player": {
         "id": 6396,
         "name": "Marcus Tavernier",
         "firstName": "Marcus",
@@ -200,7 +200,7 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 6,
       "assists": 2,
       "penalties": 1
@@ -386,7 +386,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 5,
       "assists": 2,
       "penalties": null
@@ -448,7 +448,38 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
+      "goals": 4,
+      "assists": 1,
+      "penalties": null
+    },
+    {
+      "player": {
+        "id": 140194,
+        "name": "Kiernan Dewsbury Hall",
+        "firstName": "Kiernan",
+        "lastName": "Dewsbury-Hall",
+        "dateOfBirth": "1998-09-06",
+        "nationality": "England",
+        "section": "Midfield",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-15T09:25:44Z"
+      },
+      "team": {
+        "id": 62,
+        "name": "Everton FC",
+        "shortName": "Everton",
+        "tla": "EVE",
+        "crest": "https://crests.football-data.org/62.png",
+        "address": "Goodison Park Liverpool L4 4EL",
+        "website": "http://www.evertonfc.com",
+        "founded": 1878,
+        "clubColors": "Blue / White",
+        "venue": "Goodison Park",
+        "lastUpdated": "2022-02-10T19:47:42Z"
+      },
+      "playedMatches": 14,
       "goals": 4,
       "assists": 1,
       "penalties": null
@@ -479,7 +510,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 4,
       "assists": 1,
       "penalties": null
@@ -541,7 +572,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 4,
       "assists": null,
       "penalties": null
@@ -672,6 +703,37 @@
     },
     {
       "player": {
+        "id": 114123,
+        "name": "Jack Rudoni",
+        "firstName": "Jack",
+        "lastName": "Rudoni",
+        "dateOfBirth": "2001-06-14",
+        "nationality": "England",
+        "section": "Midfield",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-07-15T09:25:44Z"
+      },
+      "team": {
+        "id": 1076,
+        "name": "Coventry City FC",
+        "shortName": "Coventry City",
+        "tla": "COV",
+        "crest": "https://crests.football-data.org/1076.png",
+        "address": " Judds Lane Coventry CV6 6GE",
+        "website": "http://www.ccfc.co.uk",
+        "founded": 1883,
+        "clubColors": "Sky Blue / White",
+        "venue": "Coventry Building Society Arena",
+        "lastUpdated": "2026-09-30T17:18:48Z"
+      },
+      "playedMatches": 14,
+      "goals": 4,
+      "assists": 3,
+      "penalties": 2
+    },
+    {
+      "player": {
         "id": 138036,
         "name": "Rodrigo Muniz",
         "firstName": "",
@@ -696,9 +758,9 @@
         "venue": "Craven Cottage",
         "lastUpdated": "2024-07-29T17:16:11Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 4,
-      "assists": null,
+      "assists": 1,
       "penalties": 1
     },
     {
@@ -789,7 +851,7 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 3,
       "assists": 1,
       "penalties": null
@@ -827,37 +889,6 @@
     },
     {
       "player": {
-        "id": 140194,
-        "name": "Kiernan Dewsbury Hall",
-        "firstName": "Kiernan",
-        "lastName": "Dewsbury-Hall",
-        "dateOfBirth": "1998-09-06",
-        "nationality": "England",
-        "section": "Midfield",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:44Z"
-      },
-      "team": {
-        "id": 62,
-        "name": "Everton FC",
-        "shortName": "Everton",
-        "tla": "EVE",
-        "crest": "https://crests.football-data.org/62.png",
-        "address": "Goodison Park Liverpool L4 4EL",
-        "website": "http://www.evertonfc.com",
-        "founded": 1878,
-        "clubColors": "Blue / White",
-        "venue": "Goodison Park",
-        "lastUpdated": "2022-02-10T19:47:42Z"
-      },
-      "playedMatches": 13,
-      "goals": 3,
-      "assists": 1,
-      "penalties": null
-    },
-    {
-      "player": {
         "id": 10000,
         "name": "Vitaly Janelt",
         "firstName": "Vitaly",
@@ -882,7 +913,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -1292,6 +1323,37 @@
     },
     {
       "player": {
+        "id": 138230,
+        "name": "Thiago",
+        "firstName": "Igor Thiago",
+        "lastName": "Thiago",
+        "dateOfBirth": "2001-06-26",
+        "nationality": "Brazil",
+        "section": "Offence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-06-14T00:10:45Z"
+      },
+      "team": {
+        "id": 402,
+        "name": "Brentford FC",
+        "shortName": "Brentford",
+        "tla": "BRE",
+        "crest": "https://crests.football-data.org/402.png",
+        "address": "Braemar Road Brentford TW8 0NT",
+        "website": "http://www.brentfordfc.co.uk",
+        "founded": 1889,
+        "clubColors": "Red / White / Black",
+        "venue": "Griffin Park",
+        "lastUpdated": "2022-04-03T16:24:00Z"
+      },
+      "playedMatches": 11,
+      "goals": 3,
+      "assists": 2,
+      "penalties": null
+    },
+    {
+      "player": {
         "id": 102603,
         "name": "Enzo Fern\u00e1ndez",
         "firstName": "Enzo",
@@ -1316,7 +1378,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -1416,37 +1478,6 @@
     },
     {
       "player": {
-        "id": 114123,
-        "name": "Jack Rudoni",
-        "firstName": "Jack",
-        "lastName": "Rudoni",
-        "dateOfBirth": "2001-06-14",
-        "nationality": "England",
-        "section": "Midfield",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:44Z"
-      },
-      "team": {
-        "id": 1076,
-        "name": "Coventry City FC",
-        "shortName": "Coventry City",
-        "tla": "COV",
-        "crest": "https://crests.football-data.org/1076.png",
-        "address": " Judds Lane Coventry CV6 6GE",
-        "website": "http://www.ccfc.co.uk",
-        "founded": 1883,
-        "clubColors": "Sky Blue / White",
-        "venue": "Coventry Building Society Arena",
-        "lastUpdated": "2026-09-30T17:18:48Z"
-      },
-      "playedMatches": 14,
-      "goals": 3,
-      "assists": 3,
-      "penalties": 1
-    },
-    {
-      "player": {
         "id": 3992,
         "name": "James Maddison",
         "firstName": "James",
@@ -1471,7 +1502,7 @@
         "venue": "Tottenham Hotspur Stadium",
         "lastUpdated": "2024-05-11T21:39:03Z"
       },
-      "playedMatches": 10,
+      "playedMatches": 11,
       "goals": 3,
       "assists": null,
       "penalties": null
@@ -1626,7 +1657,7 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 9,
+      "playedMatches": 10,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -1657,7 +1688,7 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -1688,7 +1719,7 @@
         "venue": "Craven Cottage",
         "lastUpdated": "2024-07-29T17:16:11Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -1750,7 +1781,7 @@
         "venue": "Stadium of Light",
         "lastUpdated": "2022-02-19T09:12:07Z"
       },
-      "playedMatches": 11,
+      "playedMatches": 12,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -1936,40 +1967,9 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 12,
+      "playedMatches": 13,
       "goals": 2,
       "assists": null,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 138230,
-        "name": "Thiago",
-        "firstName": "Igor Thiago",
-        "lastName": "Thiago",
-        "dateOfBirth": "2001-06-26",
-        "nationality": "Brazil",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-06-14T00:10:45Z"
-      },
-      "team": {
-        "id": 402,
-        "name": "Brentford FC",
-        "shortName": "Brentford",
-        "tla": "BRE",
-        "crest": "https://crests.football-data.org/402.png",
-        "address": "Braemar Road Brentford TW8 0NT",
-        "website": "http://www.brentfordfc.co.uk",
-        "founded": 1889,
-        "clubColors": "Red / White / Black",
-        "venue": "Griffin Park",
-        "lastUpdated": "2022-04-03T16:24:00Z"
-      },
-      "playedMatches": 10,
-      "goals": 2,
-      "assists": 2,
       "penalties": null
     },
     {
@@ -1998,7 +1998,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 9,
+      "playedMatches": 10,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -2060,7 +2060,7 @@
         "venue": "Tottenham Hotspur Stadium",
         "lastUpdated": "2024-05-11T21:39:03Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -2091,7 +2091,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 8,
+      "playedMatches": 9,
       "goals": 2,
       "assists": 3,
       "penalties": null
@@ -2184,7 +2184,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -2215,7 +2215,7 @@
         "venue": "Tottenham Hotspur Stadium",
         "lastUpdated": "2024-05-11T21:39:03Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": 1,
       "penalties": null
@@ -2277,7 +2277,7 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -2315,6 +2315,37 @@
     },
     {
       "player": {
+        "id": 23128,
+        "name": "Gabriel Magalh\u00e3es",
+        "firstName": "",
+        "lastName": "Gabriel Magalh\u00e3es",
+        "dateOfBirth": "1997-12-19",
+        "nationality": "Brazil",
+        "section": "Defence",
+        "position": null,
+        "shirtNumber": null,
+        "lastUpdated": "2026-05-22T09:41:01Z"
+      },
+      "team": {
+        "id": 57,
+        "name": "Arsenal FC",
+        "shortName": "Arsenal",
+        "tla": "ARS",
+        "crest": "https://crests.football-data.org/57.png",
+        "address": "75 Drayton Park London N5 1BU",
+        "website": "http://www.arsenal.com",
+        "founded": 1886,
+        "clubColors": "Red / White",
+        "venue": "Emirates Stadium",
+        "lastUpdated": "2022-02-10T19:48:56Z"
+      },
+      "playedMatches": 14,
+      "goals": 2,
+      "assists": null,
+      "penalties": null
+    },
+    {
+      "player": {
         "id": 177305,
         "name": "Dango Ouattara",
         "firstName": "Dango",
@@ -2339,7 +2370,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": 3,
       "penalties": null
@@ -2463,7 +2494,7 @@
         "venue": "Emirates Stadium",
         "lastUpdated": "2022-02-10T19:48:56Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 2,
       "assists": null,
       "penalties": null
@@ -2742,7 +2773,7 @@
         "venue": "Stadium of Light",
         "lastUpdated": "2022-02-19T09:12:07Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2804,7 +2835,7 @@
         "venue": "Griffin Park",
         "lastUpdated": "2022-04-03T16:24:00Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2835,7 +2866,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -2866,7 +2897,7 @@
         "venue": "Etihad Stadium",
         "lastUpdated": "2022-02-10T19:48:37Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 1,
       "assists": 4,
       "penalties": null
@@ -2928,7 +2959,7 @@
         "venue": "Craven Cottage",
         "lastUpdated": "2024-07-29T17:16:11Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 1,
       "assists": null,
       "penalties": null
@@ -3052,7 +3083,7 @@
         "venue": "St. James' Park",
         "lastUpdated": "2022-09-28T18:51:07Z"
       },
-      "playedMatches": 13,
+      "playedMatches": 14,
       "goals": 1,
       "assists": 1,
       "penalties": null
@@ -3086,37 +3117,6 @@
       "playedMatches": 14,
       "goals": 1,
       "assists": 1,
-      "penalties": null
-    },
-    {
-      "player": {
-        "id": 9053,
-        "name": "Chuba Akpom",
-        "firstName": "Chuba",
-        "lastName": "Akpom",
-        "dateOfBirth": "1995-10-09",
-        "nationality": "England",
-        "section": "Offence",
-        "position": null,
-        "shirtNumber": null,
-        "lastUpdated": "2026-07-15T09:25:44Z"
-      },
-      "team": {
-        "id": 349,
-        "name": "Ipswich Town FC",
-        "shortName": "Ipswich Town",
-        "tla": "IPS",
-        "crest": "https://crests.football-data.org/349.png",
-        "address": "Portman Road Ipswich IP1 2DA",
-        "website": "http://www.itfc.co.uk",
-        "founded": 1887,
-        "clubColors": "Blue / White",
-        "venue": "Portman Road Stadium",
-        "lastUpdated": "2022-10-28T10:50:05Z"
-      },
-      "playedMatches": 13,
-      "goals": 1,
-      "assists": null,
       "penalties": null
     }
   ]
