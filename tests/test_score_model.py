@@ -58,3 +58,24 @@ def test_top_scorelines_sorted_descending():
     probs = [item["prob"] for item in pred["top_scorelines"]]
     assert probs == sorted(probs, reverse=True)
     assert len(pred["top_scorelines"]) == 5
+
+
+def test_unknown_team_uses_explicit_promoted_prior():
+    model = DixonColesModel()
+    model.params_ = _fitted_params()
+    model.promoted_prior_ = {"attack": -0.20, "defense": 0.20}
+
+    pred = model.predict_match("Home", "Newly Promoted")
+
+    assert pred["home_unknown"] is False
+    assert pred["away_unknown"] is True
+    expected_mu = np.exp(model.promoted_prior_["attack"] + model.params_["defense"]["Home"])
+    assert pred["xg_away"] == pytest.approx(round(expected_mu, 2))
+
+
+def test_known_teams_are_not_flagged_unknown():
+    model = DixonColesModel()
+    model.params_ = _fitted_params()
+    pred = model.predict_match("Home", "Away")
+    assert pred["home_unknown"] is False
+    assert pred["away_unknown"] is False

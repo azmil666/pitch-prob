@@ -12,6 +12,10 @@ ensure_dirs()
 
 
 class DixonColesModel:
+    # Weak prior used when a club has no top-flight history in the training data.
+    # Promoted sides typically attack below league average and concede above it.
+    DEFAULT_PROMOTED_PRIOR = {"attack": -0.20, "defense": 0.20}
+
     def __init__(self, xi: float = 0.0018, reg_strength: float = 1.5, max_goals: int = 8):
         """
         xi: Time-decay rate (in days^-1). ~0.0018 gives a half-life of ~385 days.
@@ -23,6 +27,7 @@ class DixonColesModel:
         self.max_goals = max_goals
         self.params_ = {}
         self.teams_ = []
+        self.promoted_prior_ = dict(self.DEFAULT_PROMOTED_PRIOR)
 
     @staticmethod
     def _tau(x: int, y: int, lam: float, mu: float, rho: float) -> float:
@@ -113,13 +118,51 @@ class DixonColesModel:
             "home_adv": float(res.x[-2]),
             "rho": float(res.x[-1]),
         }
+        self._estimate_promoted_prior(df, ref_date)
         return self
 
+    def _estimate_promoted_prior(self, df: pd.DataFrame, ref_date: pd.Timestamp) -> None:
+        """Estimate a data-driven prior for clubs absent from the training set.
+
+        Clubs whose first match appears within the last year are treated as
+        promoted; their mean fitted ratings become the fallback for future
+        promoted sides that have no top-flight history at prediction time.
+        """
+        first_match = (
+            pd.concat(
+                [
+                    df[["home_team", "date"]].rename(columns={"home_team": "team"}),
+                    df[["away_team", "date"]].rename(columns={"away_team": "team"}),
+                ],
+                ignore_index=True,
+            )
+            .groupby("team")["date"]
+            .min()
+        )
+        promoted = [
+            team
+            for team, first_date in first_match.items()
+            if (ref_date - first_date).days <= 365
+        ]
+        if promoted:
+            self.promoted_prior_ = {
+                "attack": float(np.mean([self.params_["attack"][team] for team in promoted])),
+                "defense": float(np.mean([self.params_["defense"][team] for team in promoted])),
+            }
+
+    def _team_rating(self, team: str) -> tuple[float, float, bool]:
+        """Return (attack, defense, is_unknown) for a club."""
+        if team in self.params_["attack"]:
+            return self.params_["attack"][team], self.params_["defense"][team], False
+        return (
+            self.promoted_prior_["attack"],
+            self.promoted_prior_["defense"],
+            True,
+        )
+
     def predict_match(self, home_team: str, away_team: str) -> dict:
-        att_h = self.params_["attack"].get(home_team, 0.0)
-        def_h = self.params_["defense"].get(home_team, 0.0)
-        att_a = self.params_["attack"].get(away_team, 0.0)
-        def_a = self.params_["defense"].get(away_team, 0.0)
+        att_h, def_h, home_unknown = self._team_rating(home_team)
+        att_a, def_a, away_unknown = self._team_rating(away_team)
         home_adv = self.params_["home_adv"]
         rho = self.params_["rho"]
 
@@ -163,6 +206,8 @@ class DixonColesModel:
             "away_team": away_team,
             "xg_home": round(lam, 2),
             "xg_away": round(mu, 2),
+            "home_unknown": home_unknown,
+            "away_unknown": away_unknown,
             "probs": {
                 "home_win": home_win,
                 "draw": draw,
@@ -181,6 +226,7 @@ class DixonColesModel:
             "max_goals": self.max_goals,
             "params_": self.params_,
             "teams_": self.teams_,
+            "promoted_prior_": self.promoted_prior_,
         }
         joblib.dump(payload, path)
 
@@ -194,6 +240,9 @@ class DixonColesModel:
         )
         model.params_ = payload["params_"]
         model.teams_ = payload["teams_"]
+        model.promoted_prior_ = payload.get(
+            "promoted_prior_", dict(cls.DEFAULT_PROMOTED_PRIOR)
+        )
         return model
 
 
