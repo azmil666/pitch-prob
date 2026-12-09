@@ -17,6 +17,8 @@ data:
 	$(BIN)/python src/data/fetch_data.py
 	$(BIN)/python src/data/fetch_players.py
 	$(BIN)/python src/data/clean_data.py
+	$(BIN)/python -m src.data.fetch_match_details
+	$(BIN)/python -m src.data.build_player_stats
 
 train:
 	$(BIN)/python -m src.models.score_model
