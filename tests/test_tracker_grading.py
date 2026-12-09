@@ -1,3 +1,4 @@
+import json
 import math
 from datetime import UTC, datetime, timedelta
 
@@ -58,13 +59,16 @@ def _finished_row(kickoff, home, away, home_goals, away_goals):
 def tracker_paths(tmp_path, monkeypatch):
     log_path = tmp_path / "prediction_log.csv"
     finished_path = tmp_path / "matches_finished.csv"
+    details_dir = tmp_path / "details"
+    details_dir.mkdir()
     monkeypatch.setattr(tracker, "LOG_PATH", log_path)
     monkeypatch.setattr(tracker, "FINISHED_MATCHES_PATH", finished_path)
-    return log_path, finished_path
+    monkeypatch.setattr(tracker, "MATCH_DETAILS_DIR", details_dir)
+    return log_path, finished_path, details_dir
 
 
 def test_grades_by_match_id(tracker_paths):
-    log_path, finished_path = tracker_paths
+    log_path, finished_path, _details_dir = tracker_paths
     kickoff = datetime.now(UTC) - timedelta(days=1)
     match_id = tracker._make_match_id(kickoff, "Arsenal", "Chelsea")
 
@@ -80,8 +84,33 @@ def test_grades_by_match_id(tracker_paths):
     assert graded.loc[0, "match_log_loss"] == pytest.approx(-math.log(0.5), abs=1e-4)
 
 
+def test_grades_scorer_hit_from_match_detail(tracker_paths):
+    log_path, finished_path, details_dir = tracker_paths
+    kickoff = datetime.now(UTC) - timedelta(days=1)
+    match_id = tracker._make_match_id(kickoff, "Arsenal", "Chelsea")
+
+    (details_dir / "12345.json").write_text(
+        json.dumps(
+            {
+                "goals": [
+                    {"type": "REGULAR", "scorer": {"name": "Some Player"}},
+                    {"type": "OWN", "scorer": {"name": "Own Goal Guy"}},
+                ]
+            }
+        )
+    )
+    _write_finished(finished_path, [_finished_row(kickoff, "Arsenal", "Chelsea", 2, 1)])
+    _write_log(log_path, [_log_row(match_id, kickoff, "Arsenal", "Chelsea")])
+
+    tracker.grade_completed_predictions()
+
+    row = pd.read_csv(log_path).iloc[0]
+    assert row["actual_scorers"] == "Some Player"
+    assert bool(row["scorer_hit"]) is True
+
+
 def test_does_not_grade_old_season_fixture_with_same_teams(tracker_paths):
-    log_path, finished_path = tracker_paths
+    log_path, finished_path, _details_dir = tracker_paths
     old_stale = datetime.now(UTC) - timedelta(days=30)
 
     _write_finished(finished_path, [_finished_row(old_stale - timedelta(days=300), "Arsenal", "Chelsea", 2, 1)])
@@ -98,7 +127,7 @@ def test_does_not_grade_old_season_fixture_with_same_teams(tracker_paths):
 
 
 def test_rescheduled_fixture_within_window_is_graded(tracker_paths):
-    log_path, finished_path = tracker_paths
+    log_path, finished_path, _details_dir = tracker_paths
     logged_kickoff = datetime.now(UTC) - timedelta(days=3)
     actual_kickoff = logged_kickoff + timedelta(days=2)
 

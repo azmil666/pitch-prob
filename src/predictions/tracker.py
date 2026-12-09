@@ -1,4 +1,5 @@
 import contextlib
+import json
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -10,7 +11,12 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.append(str(ROOT_DIR))
 
-from src.config import FINISHED_MATCHES_PATH, PREDICTION_LOG_PATH, UPCOMING_MATCHES_PATH
+from src.config import (
+    FINISHED_MATCHES_PATH,
+    MATCH_DETAILS_DIR,
+    PREDICTION_LOG_PATH,
+    UPCOMING_MATCHES_PATH,
+)
 from src.predictions.predict import PitchProbPredictor
 
 LOG_PATH = PREDICTION_LOG_PATH
@@ -37,6 +43,8 @@ LOG_COLUMNS = [
     "outcome_hit",
     "scoreline_hit",
     "match_log_loss",
+    "actual_scorers",
+    "scorer_hit",
 ]
 
 LOG_DTYPES = {
@@ -61,6 +69,8 @@ LOG_DTYPES = {
     "outcome_hit": "boolean",
     "scoreline_hit": "boolean",
     "match_log_loss": "float64",
+    "actual_scorers": "object",
+    "scorer_hit": "boolean",
 }
 
 
@@ -172,6 +182,27 @@ def _to_utc(value) -> datetime | None:
     return timestamp.to_pydatetime()
 
 
+def _load_actual_scorers(source_match_id) -> list[str]:
+    """Read scorer names from the cached match-detail payload, if present."""
+    if pd.isna(source_match_id):
+        return []
+    path = MATCH_DETAILS_DIR / f"{int(source_match_id)}.json"
+    if not path.exists():
+        return []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    names = []
+    for goal in payload.get("goals") or []:
+        if goal.get("type") == "OWN":
+            continue
+        scorer = (goal.get("scorer") or {}).get("name")
+        if scorer:
+            names.append(scorer)
+    return names
+
+
 def grade_completed_predictions():
     """Compare PENDING predictions in prediction_log.csv against matches_finished.csv.
 
@@ -197,6 +228,7 @@ def grade_completed_predictions():
     for _, match in finished_df.iterrows():
         record = {
             "match_id": _make_match_id(match["date"], match["home_team"], match["away_team"]),
+            "source_match_id": match.get("source_match_id"),
             "date": match["date"].to_pydatetime(),
             "home_goals": int(match["home_goals"]),
             "away_goals": int(match["away_goals"]),
@@ -255,6 +287,14 @@ def grade_completed_predictions():
         log_df.at[idx, "outcome_hit"] = bool(row["pred_outcome"] == actual_res)
         log_df.at[idx, "scoreline_hit"] = bool(row["pred_scoreline"] == actual_score)
         log_df.at[idx, "match_log_loss"] = round(-float(np.log(max(prob_for_actual, 1e-6))), 4)
+
+        actual_scorers = _load_actual_scorers(actual.get("source_match_id"))
+        if actual_scorers:
+            log_df.at[idx, "actual_scorers"] = "; ".join(actual_scorers)
+            predicted = row.get("pred_top_scorer")
+            if pd.notna(predicted):
+                log_df.at[idx, "scorer_hit"] = bool(predicted in actual_scorers)
+
         graded_count += 1
 
     log_df.to_csv(LOG_PATH, index=False)
