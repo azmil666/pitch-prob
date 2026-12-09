@@ -198,3 +198,8 @@ class GoalScorerModel:
                 "anytime_scorer_prob",
             ]
         ].reset_index(drop=True)
+
+
+if __name__ == "__main__":
+    table = GoalScorerModel().build_player_table()
+    print(f"Built player table: {len(table)} players -> data/processed/players_2026.csv")
