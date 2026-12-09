@@ -41,7 +41,7 @@ def _finished_row(kickoff, home, away, home_goals, away_goals):
     result = "H" if home_goals > away_goals else "A" if home_goals < away_goals else "D"
     return {
         "source": "football_data",
-        "apifb_fixture_id": pd.NA,
+        "source_match_id": 12345,
         "season": kickoff.year,
         "date": kickoff.isoformat(),
         "matchday": "Regular Season - 1",

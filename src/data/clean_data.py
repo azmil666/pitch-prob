@@ -31,7 +31,7 @@ def parse_api_football(seasons=(2022, 2023, 2024)) -> pd.DataFrame:
 
             rows.append({
                 "source": "api_football",
-                "apifb_fixture_id": fixture["id"],
+                "source_match_id": fixture["id"],
                 "season": season,
                 "date": pd.to_datetime(fixture["date"]).tz_convert("UTC"),
                 "matchday": item["league"].get("round"),
@@ -58,7 +58,7 @@ def parse_football_data(seasons=(2025, 2026)) -> pd.DataFrame:
             ft = m["score"]["fullTime"]
             rows.append({
                 "source": "football_data",
-                "apifb_fixture_id": pd.NA,
+                "source_match_id": m["id"],
                 "season": season,
                 "date": pd.to_datetime(m["utcDate"]).tz_convert("UTC"),
                 "matchday": f"Regular Season - {m.get('matchday')}",
@@ -76,6 +76,14 @@ def build_clean_dataset():
     df_fd = parse_football_data(seasons=(2025, 2026))
 
     df = pd.concat([df_apifb, df_fd], ignore_index=True)
+
+    # One row per source fixture; fall back to date/teams when an id is missing.
+    before = len(df)
+    df = df.drop_duplicates(subset=["source", "source_match_id", "date", "home_team", "away_team"])
+    df = df.drop_duplicates(subset=["date", "home_team", "away_team"], keep="last")
+    if len(df) != before:
+        print(f"[dedupe] Removed {before - len(df)} duplicate fixture rows")
+
     df = df.sort_values("date").reset_index(drop=True)
 
     # Add match outcome label (H = Home win, D = Draw, A = Away win) for finished matches

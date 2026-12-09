@@ -20,7 +20,7 @@ API_FOOTBALL_KEY = os.getenv("API_FOOTBALL_KEY")
 FOOTBALL_DATA_KEY = os.getenv("FOOTBALL_DATA_ORG_KEY")
 
 
-def fetch_football_data_seasons(seasons=(2024, 2025, 2026)):
+def fetch_football_data_seasons(seasons=(2025, 2026)):
     """Fetch PL matches from football-data.org for given starting years."""
     headers = {"X-Auth-Token": FOOTBALL_DATA_KEY}
     for season in seasons:
