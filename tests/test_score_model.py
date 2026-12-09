@@ -1,7 +1,8 @@
 import numpy as np
+import pandas as pd
 import pytest
 
-from src.models.score_model import DixonColesModel
+from src.models.score_model import DixonColesModel, _data_hash
 
 
 def _fitted_params():
@@ -79,3 +80,48 @@ def test_known_teams_are_not_flagged_unknown():
     pred = model.predict_match("Home", "Away")
     assert pred["home_unknown"] is False
     assert pred["away_unknown"] is False
+
+
+def _synthetic_matches() -> pd.DataFrame:
+    teams = ["A", "B", "C", "D"]
+    rows = []
+    for matchday in range(8):
+        for home, away in (("A", "B"), ("C", "D")):
+            rows.append(
+                {
+                    "date": pd.Timestamp("2026-01-01", tz="UTC")
+                    + pd.Timedelta(days=7 * matchday + teams.index(home)),
+                    "home_team": home,
+                    "away_team": away,
+                    "home_goals": 1 + (matchday + teams.index(home)) % 3,
+                    "away_goals": (matchday + teams.index(away)) % 2,
+                    "status": "FINISHED",
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def test_fit_records_provenance_and_diagnostics():
+    df = _synthetic_matches()
+    model = DixonColesModel().fit(df, strict=False)
+
+    assert model.diagnostics_["n_matches"] == len(df)
+    assert model.diagnostics_["restarts"] >= 1
+    assert model.provenance_["n_matches"] == len(df)
+    assert model.provenance_["data_hash"] == _data_hash(
+        df.sort_values("date").reset_index(drop=True)
+    )
+    assert model.provenance_["training_cutoff"].startswith("2026-")
+    assert model.provenance_["git_sha"]
+
+
+def test_fit_rejects_missing_columns():
+    with pytest.raises(ValueError, match="missing required columns"):
+        DixonColesModel().fit(pd.DataFrame({"date": []}))
+
+
+def test_data_hash_changes_with_scores():
+    df = _synthetic_matches()
+    changed = df.copy()
+    changed.loc[0, "home_goals"] += 1
+    assert _data_hash(df) != _data_hash(changed)

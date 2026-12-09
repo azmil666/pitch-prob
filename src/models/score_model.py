@@ -1,3 +1,6 @@
+import hashlib
+import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 
 import joblib
@@ -9,6 +12,31 @@ from scipy.stats import poisson
 from src.config import FINISHED_MATCHES_PATH, MODEL_PATH, ensure_dirs
 
 ensure_dirs()
+
+
+def _git_sha() -> str:
+    try:
+        return (
+            subprocess.check_output(
+                ["git", "rev-parse", "--short", "HEAD"],
+                cwd=Path(__file__).resolve().parents[2],
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            .strip()
+        )
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def _data_hash(df: pd.DataFrame) -> str:
+    columns = [
+        column
+        for column in ("date", "home_team", "away_team", "home_goals", "away_goals")
+        if column in df.columns
+    ]
+    encoded = pd.util.hash_pandas_object(df[columns], index=False).to_numpy()
+    return hashlib.sha256(encoded.tobytes()).hexdigest()[:16]
 
 
 class DixonColesModel:
@@ -28,6 +56,8 @@ class DixonColesModel:
         self.params_ = {}
         self.teams_ = []
         self.promoted_prior_ = dict(self.DEFAULT_PROMOTED_PRIOR)
+        self.diagnostics_: dict = {}
+        self.provenance_: dict = {}
 
     @staticmethod
     def _tau(x: int, y: int, lam: float, mu: float, rho: float) -> float:
@@ -42,11 +72,40 @@ class DixonColesModel:
             return 1.0 - rho
         return 1.0
 
-    def fit(self, df: pd.DataFrame, ref_date: pd.Timestamp | None = None):
+    def fit(
+        self,
+        df: pd.DataFrame,
+        ref_date: pd.Timestamp | None = None,
+        strict: bool = True,
+        n_restarts: int = 3,
+    ):
+        """Fit the Dixon-Coles model.
+
+        Multiple SLSQP restarts are attempted; the best converged result is
+        kept. With ``strict=True`` (the default) a fit that never converges
+        raises instead of silently serving unoptimised parameters.
+        """
+        required = {"date", "home_team", "away_team", "home_goals", "away_goals"}
+        missing = required.difference(df.columns)
+        if missing:
+            raise ValueError(f"fit() is missing required columns: {sorted(missing)}")
+
         df = df.copy()
-        df["date"] = pd.to_datetime(df["date"], utc=True)
+        df["date"] = pd.to_datetime(df["date"], utc=True, errors="coerce")
+        df = df.dropna(subset=["date", "home_team", "away_team", "home_goals", "away_goals"])
+        if "status" in df.columns:
+            df = df[df["status"] == "FINISHED"]
+        if df.empty:
+            raise ValueError("fit() received no usable finished matches")
+
+        df = df.sort_values("date").reset_index(drop=True)
         if ref_date is None:
             ref_date = df["date"].max()
+        else:
+            ref_date = pd.Timestamp(ref_date)
+            if ref_date.tzinfo is None:
+                ref_date = ref_date.tz_localize("UTC")
+            ref_date = ref_date.tz_convert("UTC")
 
         self.teams_ = sorted(set(df["home_team"]).union(set(df["away_team"])))
         n_teams = len(self.teams_)
@@ -98,17 +157,38 @@ class DixonColesModel:
         constraints = [{"type": "eq", "fun": lambda p: np.mean(p[:n_teams])}]
         bounds = [(-3.0, 3.0)] * (2 * n_teams) + [(-1.5, 1.5), (-0.5, 0.5)]
 
-        res = minimize(
-            neg_log_likelihood,
-            x0,
-            method="SLSQP",
-            bounds=bounds,
-            constraints=constraints,
-            options={"maxiter": 500, "ftol": 1e-7},
-        )
+        rng = np.random.default_rng(42)
+        starts = [x0]
+        for _ in range(max(n_restarts - 1, 0)):
+            starts.append(x0 + rng.normal(0.0, 0.15, size=x0.shape))
 
-        if not res.success:
-            print(f"[Warning] Optimizer message: {res.message}")
+        best_result = None
+        attempts = []
+        for start in starts:
+            result = minimize(
+                neg_log_likelihood,
+                start,
+                method="SLSQP",
+                bounds=bounds,
+                constraints=constraints,
+                options={"maxiter": 500, "ftol": 1e-7},
+            )
+            attempts.append(
+                {"success": bool(result.success), "message": str(result.message), "fun": float(result.fun)}
+            )
+            if best_result is None or (
+                (result.success, -result.fun) > (best_result.success, -best_result.fun)
+            ):
+                best_result = result
+
+        if best_result is None:
+            raise RuntimeError("Dixon-Coles optimisation produced no result")
+
+        if not best_result.success and strict:
+            messages = "; ".join(f"{a['message']} (fun={a['fun']:.4g})" for a in attempts)
+            raise RuntimeError(f"Dixon-Coles optimisation failed after {len(starts)} starts: {messages}")
+
+        res = best_result
 
         attack = res.x[:n_teams]
         defense = res.x[n_teams : 2 * n_teams]
@@ -119,6 +199,26 @@ class DixonColesModel:
             "rho": float(res.x[-1]),
         }
         self._estimate_promoted_prior(df, ref_date)
+        self.diagnostics_ = {
+            "success": bool(res.success),
+            "message": str(res.message),
+            "iterations": int(getattr(res, "nit", 0)),
+            "objective": float(res.fun),
+            "restarts": len(starts),
+            "attempts": attempts,
+            "n_matches": int(len(df)),
+            "n_teams": int(n_teams),
+        }
+        self.provenance_ = {
+            "fitted_at": datetime.now(UTC).isoformat(),
+            "training_cutoff": ref_date.isoformat(),
+            "n_matches": int(len(df)),
+            "data_hash": _data_hash(df),
+            "git_sha": _git_sha(),
+            "xi": self.xi,
+            "reg_strength": self.reg_strength,
+            "max_goals": self.max_goals,
+        }
         return self
 
     def _estimate_promoted_prior(self, df: pd.DataFrame, ref_date: pd.Timestamp) -> None:
@@ -227,6 +327,8 @@ class DixonColesModel:
             "params_": self.params_,
             "teams_": self.teams_,
             "promoted_prior_": self.promoted_prior_,
+            "diagnostics_": self.diagnostics_,
+            "provenance_": self.provenance_,
         }
         joblib.dump(payload, path)
 
@@ -243,6 +345,8 @@ class DixonColesModel:
         model.promoted_prior_ = payload.get(
             "promoted_prior_", dict(cls.DEFAULT_PROMOTED_PRIOR)
         )
+        model.diagnostics_ = payload.get("diagnostics_", {})
+        model.provenance_ = payload.get("provenance_", {})
         return model
 
 
@@ -253,6 +357,8 @@ if __name__ == "__main__":
     model.save()
 
     print(f"Fitted regularized Dixon-Coles | Home Adv: {model.params_['home_adv']:.3f} | Rho: {model.params_['rho']:.3f}")
+    print(f"Diagnostics: {model.diagnostics_}")
+    print(f"Provenance: {model.provenance_}")
     print("\nTop 5 Defenses (most negative = fewest goals conceded):")
     for team, val in sorted(model.params_["defense"].items(), key=lambda x: x[1])[:5]:
         print(f"  {team:<20} {val:+.4f}")
