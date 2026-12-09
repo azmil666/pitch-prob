@@ -125,3 +125,16 @@ def test_data_hash_changes_with_scores():
     changed = df.copy()
     changed.loc[0, "home_goals"] += 1
     assert _data_hash(df) != _data_hash(changed)
+
+
+def test_fit_estimates_rating_uncertainty():
+    df = _synthetic_matches()
+    model = DixonColesModel().fit(df, strict=False)
+
+    assert set(model.rating_std_["attack"]) == set(model.teams_)
+    assert model.rating_std_["method"]
+    for team in model.teams_:
+        assert model.rating_std_["attack"][team] >= 0.0
+        assert model.rating_std_["defense"][team] >= 0.0
+        assert model.rating_std_["net"][team] >= 0.0
+

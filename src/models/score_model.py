@@ -58,6 +58,7 @@ class DixonColesModel:
         self.promoted_prior_ = dict(self.DEFAULT_PROMOTED_PRIOR)
         self.diagnostics_: dict = {}
         self.provenance_: dict = {}
+        self.rating_std_: dict = {}
 
     @staticmethod
     def _tau(x: int, y: int, lam: float, mu: float, rho: float) -> float:
@@ -199,6 +200,10 @@ class DixonColesModel:
             "rho": float(res.x[-1]),
         }
         self._estimate_promoted_prior(df, ref_date)
+        try:
+            self._estimate_rating_uncertainty(res.x, n_teams, home_i, away_i, weights)
+        except (np.linalg.LinAlgError, ValueError):
+            self.rating_std_ = {}
         self.diagnostics_ = {
             "success": bool(res.success),
             "message": str(res.message),
@@ -249,6 +254,58 @@ class DixonColesModel:
                 "attack": float(np.mean([self.params_["attack"][team] for team in promoted])),
                 "defense": float(np.mean([self.params_["defense"][team] for team in promoted])),
             }
+
+    def _estimate_rating_uncertainty(
+        self,
+        res_x: np.ndarray,
+        n_teams: int,
+        home_i: np.ndarray,
+        away_i: np.ndarray,
+        weights: np.ndarray,
+    ) -> None:
+        """Standard errors for attack/defense ratings via Poisson Fisher information.
+
+        The observed Hessian of the Poisson likelihood is block-diagonal across
+        the home and away linear predictors, so it can be assembled cheaply and
+        inverted to give a principled (if slightly optimistic, because the
+        low-score tau coupling is ignored) uncertainty band for each club.
+        """
+        attack = res_x[:n_teams]
+        defense = res_x[n_teams : 2 * n_teams]
+        home_adv = res_x[-2]
+        lam = np.exp(attack[home_i] + defense[away_i] + home_adv)
+        mu = np.exp(attack[away_i] + defense[home_i])
+
+        size = 2 * n_teams + 1
+        hessian = np.zeros((size, size))
+        home_adv_idx = 2 * n_teams
+        rows_home = np.stack(
+            [home_i, n_teams + away_i, np.full_like(home_i, home_adv_idx)]
+        )
+        rows_away = np.stack(
+            [away_i, n_teams + home_i, np.full_like(away_i, home_adv_idx)]
+        )
+        for rows, weights_goals in ((rows_home, weights * lam), (rows_away, weights * mu)):
+            for a in range(3):
+                for b in range(3):
+                    np.add.at(hessian, (rows[a], rows[b]), weights_goals)
+        rating_idx = np.arange(2 * n_teams)
+        hessian[rating_idx, rating_idx] += 2.0 * self.reg_strength
+
+        covariance = np.linalg.pinv(hessian)
+        diag = np.clip(np.diag(covariance), 0.0, None)
+        attack_se = np.sqrt(diag[:n_teams])
+        defense_se = np.sqrt(diag[n_teams : 2 * n_teams])
+        cross = covariance[np.arange(n_teams), n_teams + np.arange(n_teams)]
+        net_var = np.clip(attack_se**2 + defense_se**2 - 2.0 * cross, 0.0, None)
+        net_se = np.sqrt(net_var)
+
+        self.rating_std_ = {
+            "attack": dict(zip(self.teams_, attack_se, strict=True)),
+            "defense": dict(zip(self.teams_, defense_se, strict=True)),
+            "net": dict(zip(self.teams_, net_se, strict=True)),
+            "method": "Poisson Fisher information (tau coupling ignored)",
+        }
 
     def _team_rating(self, team: str) -> tuple[float, float, bool]:
         """Return (attack, defense, is_unknown) for a club."""
@@ -329,6 +386,7 @@ class DixonColesModel:
             "promoted_prior_": self.promoted_prior_,
             "diagnostics_": self.diagnostics_,
             "provenance_": self.provenance_,
+            "rating_std_": self.rating_std_,
         }
         joblib.dump(payload, path)
 
@@ -347,6 +405,7 @@ class DixonColesModel:
         )
         model.diagnostics_ = payload.get("diagnostics_", {})
         model.provenance_ = payload.get("provenance_", {})
+        model.rating_std_ = payload.get("rating_std_", {})
         return model
 
 
