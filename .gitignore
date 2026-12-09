@@ -4,3 +4,20 @@ __pycache__/
 *.pyc
 .DS_Store
 .ipynb_checkpoints/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Generated artifacts (rebuild with `make data` / `make train`).
+# Raw API responses are intentionally tracked as a cached snapshot so the
+# project can be rebuilt without live API access.
+data/processed/
+saved_models/
+reports/
+
+# Match-detail cache (fetched on demand; rate-limited)
+data/raw/match_details/

@@ -1,45 +1,17 @@
 import json
-import pandas as pd
+import sys
 from pathlib import Path
 
-RAW_DIR = Path("data/raw")
-PROCESSED_DIR = Path("data/processed")
-PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+import pandas as pd
 
-# Map varying API team names to a single canonical name
-TEAM_NAME_MAP = {
-    "Arsenal FC": "Arsenal",
-    "Aston Villa FC": "Aston Villa",
-    "AFC Bournemouth": "Bournemouth",
-    "Brentford FC": "Brentford",
-    "Brighton & Hove Albion FC": "Brighton",
-    "Burnley FC": "Burnley",
-    "Chelsea FC": "Chelsea",
-    "Crystal Palace FC": "Crystal Palace",
-    "Everton FC": "Everton",
-    "Fulham FC": "Fulham",
-    "Ipswich Town FC": "Ipswich",
-    "Leeds United FC": "Leeds",
-    "Leicester City FC": "Leicester",
-    "Liverpool FC": "Liverpool",
-    "Luton Town FC": "Luton",
-    "Manchester City FC": "Manchester City",
-    "Manchester United FC": "Manchester United",
-    "Newcastle United FC": "Newcastle",
-    "Nottingham Forest FC": "Nottingham Forest",
-    "Sheffield United FC": "Sheffield Utd",
-    "Southampton FC": "Southampton",
-    "Sunderland AFC": "Sunderland",
-    "Tottenham Hotspur FC": "Tottenham",
-    "West Ham United FC": "West Ham",
-    "Wolverhampton Wanderers FC": "Wolves",
-    "Coventry City FC": "Coventry",
-    "Hull City AFC": "Hull City",
-}
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
 
+from src.config import PROCESSED_DIR, RAW_DIR, ensure_dirs
+from src.team_names import normalize_team
 
-def normalize_team(name: str) -> str:
-    return TEAM_NAME_MAP.get(name, name)
+ensure_dirs()
 
 
 def parse_api_football(seasons=(2022, 2023, 2024)) -> pd.DataFrame:
@@ -59,7 +31,7 @@ def parse_api_football(seasons=(2022, 2023, 2024)) -> pd.DataFrame:
 
             rows.append({
                 "source": "api_football",
-                "apifb_fixture_id": fixture["id"],
+                "source_match_id": fixture["id"],
                 "season": season,
                 "date": pd.to_datetime(fixture["date"]).tz_convert("UTC"),
                 "matchday": item["league"].get("round"),
@@ -68,6 +40,9 @@ def parse_api_football(seasons=(2022, 2023, 2024)) -> pd.DataFrame:
                 "away_team": normalize_team(teams["away"]["name"]),
                 "home_goals": goals["home"],
                 "away_goals": goals["away"],
+                "odds_home": pd.NA,
+                "odds_draw": pd.NA,
+                "odds_away": pd.NA,
             })
     return pd.DataFrame(rows)
 
@@ -84,9 +59,10 @@ def parse_football_data(seasons=(2025, 2026)) -> pd.DataFrame:
 
         for m in data.get("matches", []):
             ft = m["score"]["fullTime"]
+            odds = m.get("odds") or {}
             rows.append({
                 "source": "football_data",
-                "apifb_fixture_id": pd.NA,
+                "source_match_id": m["id"],
                 "season": season,
                 "date": pd.to_datetime(m["utcDate"]).tz_convert("UTC"),
                 "matchday": f"Regular Season - {m.get('matchday')}",
@@ -95,6 +71,9 @@ def parse_football_data(seasons=(2025, 2026)) -> pd.DataFrame:
                 "away_team": normalize_team(m["awayTeam"]["name"]),
                 "home_goals": ft["home"],
                 "away_goals": ft["away"],
+                "odds_home": odds.get("homeWin"),
+                "odds_draw": odds.get("draw"),
+                "odds_away": odds.get("awayWin"),
             })
     return pd.DataFrame(rows)
 
@@ -104,6 +83,14 @@ def build_clean_dataset():
     df_fd = parse_football_data(seasons=(2025, 2026))
 
     df = pd.concat([df_apifb, df_fd], ignore_index=True)
+
+    # One row per source fixture; fall back to date/teams when an id is missing.
+    before = len(df)
+    df = df.drop_duplicates(subset=["source", "source_match_id", "date", "home_team", "away_team"])
+    df = df.drop_duplicates(subset=["date", "home_team", "away_team"], keep="last")
+    if len(df) != before:
+        print(f"[dedupe] Removed {before - len(df)} duplicate fixture rows")
+
     df = df.sort_values("date").reset_index(drop=True)
 
     # Add match outcome label (H = Home win, D = Draw, A = Away win) for finished matches
