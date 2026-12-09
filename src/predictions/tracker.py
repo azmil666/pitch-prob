@@ -160,36 +160,85 @@ def log_upcoming_matchweek(days_ahead: int = 8):
         print("All upcoming fixtures in window are already logged.")
 
 
+VOID_AFTER = timedelta(hours=48)
+RESCHEDULE_WINDOW = timedelta(days=7)
+
+
+def _to_utc(value) -> datetime | None:
+    """Parse a value to a timezone-aware UTC datetime, returning None if invalid."""
+    timestamp = pd.to_datetime(value, utc=True, errors="coerce")
+    if pd.isna(timestamp):
+        return None
+    return timestamp.to_pydatetime()
+
+
 def grade_completed_predictions():
-    """Compare PENDING predictions in prediction_log.csv against matches_finished.csv."""
+    """Compare PENDING predictions in prediction_log.csv against matches_finished.csv.
+
+    Grading is keyed by ``match_id`` (kickoff day + teams), with a narrow
+    reschedule fallback. Pending rows whose kickoff is more than 48 hours in the
+    past and still have no result are marked VOID instead of lingering forever.
+    """
     if not LOG_PATH.exists():
         print("No prediction log found yet.")
         return
 
     log_df = load_prediction_log()
     finished_df = pd.read_csv(FINISHED_MATCHES_PATH)
+    finished_df["date"] = pd.to_datetime(finished_df["date"], utc=True, errors="coerce")
+    finished_df = finished_df[
+        (finished_df["status"] == "FINISHED")
+        & finished_df["home_goals"].notna()
+        & finished_df["away_goals"].notna()
+    ]
 
-    # Lookup by (home_team, away_team, season=2026)
-    recent_finished = finished_df[finished_df["season"] >= 2026].copy()
-    result_lookup = {}
-    for _, row in recent_finished.iterrows():
-        key = (row["home_team"], row["away_team"])
-        result_lookup[key] = {
-            "home_goals": int(row["home_goals"]),
-            "away_goals": int(row["away_goals"]),
-            "result": row["result"],
+    by_id = {}
+    by_pair = {}
+    for _, match in finished_df.iterrows():
+        record = {
+            "match_id": _make_match_id(match["date"], match["home_team"], match["away_team"]),
+            "date": match["date"].to_pydatetime(),
+            "home_goals": int(match["home_goals"]),
+            "away_goals": int(match["away_goals"]),
+            "result": match["result"],
         }
+        by_id[record["match_id"]] = record
+        by_pair.setdefault((match["home_team"], match["away_team"]), []).append(record)
 
+    for records in by_pair.values():
+        records.sort(key=lambda record: record["date"])
+
+    now = datetime.now(UTC)
     graded_count = 0
+    voided_count = 0
+
     for idx, row in log_df.iterrows():
-        if row["status"] == "GRADED":
+        if row["status"] != "PENDING":
             continue
 
-        key = (row["home_team"], row["away_team"])
-        if key not in result_lookup:
+        actual = by_id.get(row["match_id"])
+        kickoff = _to_utc(row["date"])
+
+        # Fallback for rescheduled fixtures: same pairing, kickoff within 7 days.
+        if actual is None and kickoff is not None:
+            candidates = [
+                record
+                for record in by_pair.get((row["home_team"], row["away_team"]), [])
+                if abs((record["date"] - kickoff).total_seconds())
+                <= RESCHEDULE_WINDOW.total_seconds()
+            ]
+            if candidates:
+                actual = min(
+                    candidates,
+                    key=lambda record: abs((record["date"] - kickoff).total_seconds()),
+                )
+
+        if actual is None:
+            if kickoff is not None and now - kickoff > VOID_AFTER:
+                log_df.at[idx, "status"] = "VOID"
+                voided_count += 1
             continue
 
-        actual = result_lookup[key]
         actual_score = f"{actual['home_goals']}-{actual['away_goals']}"
         actual_res = actual["result"]
 
@@ -209,7 +258,10 @@ def grade_completed_predictions():
         graded_count += 1
 
     log_df.to_csv(LOG_PATH, index=False)
-    print(f"Graded {graded_count} completed matches in {LOG_PATH}")
+    print(
+        f"Graded {graded_count} completed matches and voided {voided_count} stale rows "
+        f"in {LOG_PATH}"
+    )
 
 
 if __name__ == "__main__":
