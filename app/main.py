@@ -2,7 +2,7 @@ import json
 import os
 import sys
 from pathlib import Path
-import numpy as np
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -10,11 +10,13 @@ import streamlit as st
 
 # Ensure root imports work when launching via `streamlit run app/main.py`
 ROOT_DIR = Path(__file__).resolve().parents[1]
-sys.path.append(str(ROOT_DIR))
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
 
-from src.predictions.predict import PitchProbPredictor
-from src.data.refresh import refresh_matchweek_data
+from src.config import PREDICTION_LOG_PATH, RAW_DIR, UPCOMING_MATCHES_PATH
 from src.data.clean_data import normalize_team
+from src.data.refresh import refresh_matchweek_data
+from src.predictions.predict import PitchProbPredictor
 
 st.set_page_config(
     page_title="Pitch-Prob | Premier League Analytics & Predictions",
@@ -30,7 +32,7 @@ def load_predictor() -> PitchProbPredictor:
 
 @st.cache_data
 def load_fixtures() -> pd.DataFrame:
-    upcoming_path = ROOT_DIR / "data/processed/matches_upcoming.csv"
+    upcoming_path = UPCOMING_MATCHES_PATH
     if upcoming_path.exists():
         df = pd.read_csv(upcoming_path)
         df["date"] = pd.to_datetime(df["date"])
@@ -40,7 +42,7 @@ def load_fixtures() -> pd.DataFrame:
 
 @st.cache_data
 def load_team_crests() -> dict[str, str]:
-    crests_path = ROOT_DIR / "data/raw/pl_teams_squads_2026.json"
+    crests_path = RAW_DIR / "pl_teams_squads_2026.json"
     if not crests_path.exists():
         return {}
     with open(crests_path) as f:
@@ -339,7 +341,7 @@ with tab_history:
     st.title("Pitch-Prob Prediction Track Record")
     st.caption("Pre-match forecasts locked before kickoff vs. actual full-time outcomes.")
 
-    log_path = ROOT_DIR / "data/processed/prediction_log.csv"
+    log_path = PREDICTION_LOG_PATH
     if not log_path.exists():
         st.info("No predictions logged yet. Run `python3 src/predictions/tracker.py` to snapshot the upcoming matchweek.")
     else:

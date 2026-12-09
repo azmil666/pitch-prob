@@ -1,16 +1,19 @@
+import json
 import os
 import sys
 import time
-import json
-import requests
-import pandas as pd
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+
+import pandas as pd
+import requests
 from dotenv import load_dotenv
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.append(str(ROOT_DIR))
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
 
+from src.config import FINISHED_MATCHES_PATH, MODEL_PATH, RAW_DIR
 from src.data.clean_data import build_clean_dataset
 from src.models.score_model import DixonColesModel
 from src.models.scorer_model import GoalScorerModel
@@ -19,14 +22,11 @@ from src.predictions.tracker import grade_completed_predictions, log_upcoming_ma
 load_dotenv()
 
 FOOTBALL_DATA_KEY = os.getenv("FOOTBALL_DATA_ORG_KEY")
-RAW_DIR = ROOT_DIR / "data/raw"
-PROCESSED_DIR = ROOT_DIR / "data/processed"
-SAVED_MODELS_DIR = ROOT_DIR / "saved_models"
 
 
 def get_current_pl_season() -> int:
     """European football seasons start in August (e.g., Nov 2026 -> 2026 season; Mar 2027 -> 2026 season)."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     return now.year if now.month >= 7 else now.year - 1
 
 
@@ -62,9 +62,9 @@ def refresh_matchweek_data():
 
     # 4. Retrain Dixon-Coles & rebuild player table
     print("[4/5] Retraining Dixon-Coles & updating player projections...")
-    finished_df = pd.read_csv(PROCESSED_DIR / "matches_finished.csv")
+    finished_df = pd.read_csv(FINISHED_MATCHES_PATH)
     dc_model = DixonColesModel(xi=0.0018, reg_strength=1.5).fit(finished_df)
-    dc_model.save(SAVED_MODELS_DIR / "dixon_coles.joblib")
+    dc_model.save(MODEL_PATH)
 
     scorer_model = GoalScorerModel()
     scorer_model.build_player_table()

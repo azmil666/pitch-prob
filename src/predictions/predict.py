@@ -1,19 +1,22 @@
 import sys
-import pandas as pd
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.append(str(ROOT_DIR))
+import pandas as pd
 
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
+
+from src.config import FINISHED_MATCHES_PATH, MODEL_PATH, PLAYERS_PATH
 from src.models.score_model import DixonColesModel
 from src.models.scorer_model import GoalScorerModel
 
 
 class PitchProbPredictor:
     def __init__(self, force_rebuild: bool = False):
-        model_path = ROOT_DIR / "saved_models/dixon_coles.joblib"
-        players_path = ROOT_DIR / "data/processed/players_2026.csv"
-        finished_path = ROOT_DIR / "data/processed/matches_finished.csv"
+        model_path = MODEL_PATH
+        players_path = PLAYERS_PATH
+        finished_path = FINISHED_MATCHES_PATH
 
         if force_rebuild or not model_path.exists():
             df = pd.read_csv(finished_path)

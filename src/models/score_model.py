@@ -1,13 +1,14 @@
+from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
-from pathlib import Path
 from scipy.optimize import minimize
 from scipy.stats import poisson
 
-PROCESSED_DIR = Path("data/processed")
-SAVED_MODELS_DIR = Path("saved_models")
-SAVED_MODELS_DIR.mkdir(parents=True, exist_ok=True)
+from src.config import FINISHED_MATCHES_PATH, MODEL_PATH, ensure_dirs
+
+ensure_dirs()
 
 
 class DixonColesModel:
@@ -107,8 +108,8 @@ class DixonColesModel:
         attack = res.x[:n_teams]
         defense = res.x[n_teams : 2 * n_teams]
         self.params_ = {
-            "attack": dict(zip(self.teams_, attack)),
-            "defense": dict(zip(self.teams_, defense)),
+            "attack": dict(zip(self.teams_, attack, strict=True)),
+            "defense": dict(zip(self.teams_, defense, strict=True)),
             "home_adv": float(res.x[-2]),
             "rho": float(res.x[-1]),
         }
@@ -173,7 +174,7 @@ class DixonColesModel:
             "matrix": matrix,
         }
 
-    def save(self, path: Path = SAVED_MODELS_DIR / "dixon_coles.joblib"):
+    def save(self, path: Path = MODEL_PATH):
         payload = {
             "xi": self.xi,
             "reg_strength": self.reg_strength,
@@ -184,7 +185,7 @@ class DixonColesModel:
         joblib.dump(payload, path)
 
     @classmethod
-    def load(cls, path: Path = SAVED_MODELS_DIR / "dixon_coles.joblib") -> "DixonColesModel":
+    def load(cls, path: Path = MODEL_PATH) -> "DixonColesModel":
         payload = joblib.load(path)
         model = cls(
             xi=payload["xi"],
@@ -197,7 +198,7 @@ class DixonColesModel:
 
 
 if __name__ == "__main__":
-    df = pd.read_csv(PROCESSED_DIR / "matches_finished.csv")
+    df = pd.read_csv(FINISHED_MATCHES_PATH)
     model = DixonColesModel(xi=0.0018, reg_strength=1.5)
     model.fit(df)
     model.save()

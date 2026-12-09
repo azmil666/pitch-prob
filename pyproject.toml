@@ -43,6 +43,15 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts bootstrap the repo root onto sys.path before importing `src`.
+"app/main.py" = ["E402"]
+"src/data/*.py" = ["E402"]
+"src/models/*.py" = ["E402"]
+"src/predictions/*.py" = ["E402"]
+"src/training/*.py" = ["E402"]
 
 [tool.mypy]
 python_version = "3.11"

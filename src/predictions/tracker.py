@@ -1,18 +1,19 @@
+import contextlib
 import sys
-import json
-import pandas as pd
-import numpy as np
-from datetime import datetime, timezone, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.append(str(ROOT_DIR))
+import numpy as np
+import pandas as pd
 
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
+
+from src.config import FINISHED_MATCHES_PATH, PREDICTION_LOG_PATH, UPCOMING_MATCHES_PATH
 from src.predictions.predict import PitchProbPredictor
 
-RAW_DIR = ROOT_DIR / "data/raw"
-PROCESSED_DIR = ROOT_DIR / "data/processed"
-LOG_PATH = PROCESSED_DIR / "prediction_log.csv"
+LOG_PATH = PREDICTION_LOG_PATH
 
 LOG_COLUMNS = [
     "match_id",
@@ -79,10 +80,8 @@ def load_prediction_log() -> pd.DataFrame:
 
     for col, dt in LOG_DTYPES.items():
         if col in df.columns and df[col].dtype != dt:
-            try:
+            with contextlib.suppress(Exception):
                 df[col] = df[col].astype(dt)
-            except Exception:
-                pass
 
     return df
 
@@ -94,7 +93,7 @@ def _make_match_id(date_str: str, home: str, away: str) -> str:
 
 def log_upcoming_matchweek(days_ahead: int = 8):
     """Snapshot pre-match predictions for fixtures kicking off in the next `days_ahead` days."""
-    upcoming_path = PROCESSED_DIR / "matches_upcoming.csv"
+    upcoming_path = UPCOMING_MATCHES_PATH
     if not upcoming_path.exists():
         print("No upcoming matches found.")
         return
@@ -102,7 +101,7 @@ def log_upcoming_matchweek(days_ahead: int = 8):
     upcoming = pd.read_csv(upcoming_path)
     upcoming["date"] = pd.to_datetime(upcoming["date"], utc=True)
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     window_end = now + timedelta(days=days_ahead)
     target_fixtures = upcoming[(upcoming["date"] >= now) & (upcoming["date"] <= window_end)]
 
@@ -152,10 +151,8 @@ def log_upcoming_matchweek(days_ahead: int = 8):
         new_df = pd.DataFrame(new_rows)
         for col, dt in LOG_DTYPES.items():
             if col in new_df.columns:
-                try:
+                with contextlib.suppress(Exception):
                     new_df[col] = new_df[col].astype(dt)
-                except Exception:
-                    pass
         log_df = pd.concat([log_df, new_df], ignore_index=True)
         log_df.to_csv(LOG_PATH, index=False)
         print(f"Logged {len(new_rows)} new pre-match predictions -> {LOG_PATH}")
@@ -170,7 +167,7 @@ def grade_completed_predictions():
         return
 
     log_df = load_prediction_log()
-    finished_df = pd.read_csv(PROCESSED_DIR / "matches_finished.csv")
+    finished_df = pd.read_csv(FINISHED_MATCHES_PATH)
 
     # Lookup by (home_team, away_team, season=2026)
     recent_finished = finished_df[finished_df["season"] >= 2026].copy()

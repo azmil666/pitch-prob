@@ -1,14 +1,14 @@
 import sys
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import log_loss
 
 # Ensure src imports work when running from project root
 sys.path.append(str(Path(__file__).resolve().parents[2]))
+from src.config import FINISHED_MATCHES_PATH
 from src.models.score_model import DixonColesModel
-
-PROCESSED_DIR = Path("data/processed")
 
 
 def brier_score_multiclass(y_true: np.ndarray, y_prob: np.ndarray) -> float:
@@ -35,7 +35,7 @@ def walk_forward_backtest(df: pd.DataFrame, xi: float = 0.0018, start_season: in
     label_map = {"H": 0, "D": 1, "A": 2}
     y_true, y_probs, goal_errors = [], [], []
 
-    for week, week_matches in test_df.groupby("week_bin"):
+    for _week, week_matches in test_df.groupby("week_bin"):
         cutoff_date = week_matches["date"].min()
         train_df = df[df["date"] < cutoff_date]
 
@@ -77,7 +77,7 @@ def walk_forward_backtest(df: pd.DataFrame, xi: float = 0.0018, start_season: in
 
 
 if __name__ == "__main__":
-    df = pd.read_csv(PROCESSED_DIR / "matches_finished.csv")
+    df = pd.read_csv(FINISHED_MATCHES_PATH)
     print("Running walk-forward backtest across 2025 & 2026 seasons...\n")
 
     for xi in [0.0005, 0.0018, 0.0035]:

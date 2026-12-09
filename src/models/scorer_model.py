@@ -1,40 +1,18 @@
 import json
-import numpy as np
-import pandas as pd
+import sys
 from pathlib import Path
 
-RAW_DIR = Path("data/raw")
-PROCESSED_DIR = Path("data/processed")
+import numpy as np
+import pandas as pd
 
-TEAM_NAME_MAP = {
-    "Arsenal FC": "Arsenal",
-    "Aston Villa FC": "Aston Villa",
-    "AFC Bournemouth": "Bournemouth",
-    "Brentford FC": "Brentford",
-    "Brighton & Hove Albion FC": "Brighton",
-    "Burnley FC": "Burnley",
-    "Chelsea FC": "Chelsea",
-    "Coventry City FC": "Coventry",
-    "Crystal Palace FC": "Crystal Palace",
-    "Everton FC": "Everton",
-    "Fulham FC": "Fulham",
-    "Hull City AFC": "Hull City",
-    "Ipswich Town FC": "Ipswich",
-    "Leeds United FC": "Leeds",
-    "Leicester City FC": "Leicester",
-    "Liverpool FC": "Liverpool",
-    "Luton Town FC": "Luton",
-    "Manchester City FC": "Manchester City",
-    "Manchester United FC": "Manchester United",
-    "Newcastle United FC": "Newcastle",
-    "Nottingham Forest FC": "Nottingham Forest",
-    "Sheffield United FC": "Sheffield Utd",
-    "Southampton FC": "Southampton",
-    "Sunderland AFC": "Sunderland",
-    "Tottenham Hotspur FC": "Tottenham",
-    "West Ham United FC": "West Ham",
-    "Wolverhampton Wanderers FC": "Wolves",
-}
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
+
+from src.config import FINISHED_MATCHES_PATH, PLAYERS_PATH, RAW_DIR, ensure_dirs
+from src.team_names import normalize_team
+
+ensure_dirs()
 
 # Prior expected goals per 90 minutes by position when sample size is small
 POSITION_PRIOR_G90 = {
@@ -71,7 +49,7 @@ class GoalScorerModel:
             scorers_data = json.load(f)
 
         # Count how many 2026 matches each team has completed so far
-        finished_df = pd.read_csv(PROCESSED_DIR / "matches_finished.csv")
+        finished_df = pd.read_csv(FINISHED_MATCHES_PATH)
         df_2026 = finished_df[finished_df["season"] == 2026]
         team_matches = {}
         for team in set(df_2026["home_team"]).union(set(df_2026["away_team"])):
@@ -91,7 +69,7 @@ class GoalScorerModel:
 
         rows = []
         for team_obj in teams_data.get("teams", []):
-            team_name = TEAM_NAME_MAP.get(team_obj["name"], team_obj["name"])
+            team_name = normalize_team(team_obj["name"])
             matches_played_team = team_matches.get(team_name, 10)
 
             for member in team_obj.get("squad", []):
@@ -134,7 +112,7 @@ class GoalScorerModel:
                 })
 
         self.players_df = pd.DataFrame(rows)
-        self.players_df.to_csv(PROCESSED_DIR / "players_2026.csv", index=False)
+        self.players_df.to_csv(PLAYERS_PATH, index=False)
         return self.players_df
 
     def predict_match_scorers(

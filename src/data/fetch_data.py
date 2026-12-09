@@ -1,17 +1,23 @@
-import os
-import time
 import json
-import requests
+import os
+import sys
+import time
 from pathlib import Path
+
+import requests
 from dotenv import load_dotenv
 
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
+
+from src.config import RAW_DIR, ensure_dirs
+
 load_dotenv()
+ensure_dirs()
 
 API_FOOTBALL_KEY = os.getenv("API_FOOTBALL_KEY")
 FOOTBALL_DATA_KEY = os.getenv("FOOTBALL_DATA_ORG_KEY")
-
-RAW_DIR = Path("data/raw")
-RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def fetch_football_data_seasons(seasons=(2024, 2025, 2026)):
